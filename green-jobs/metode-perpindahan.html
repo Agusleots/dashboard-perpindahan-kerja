@@ -7,7 +7,7 @@
   <script>try{var t=localStorage.getItem('tema-dashboard');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(_){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@400;700;900&display=swap">
-  <link rel="stylesheet" href="gaya-dashboard.css"><link rel="stylesheet" href="metodologi.css?v=20261026-metode-1"><link rel="stylesheet" href="perpindahan.css?v=3">
+  <link rel="stylesheet" href="gaya-dashboard.css"><link rel="stylesheet" href="metodologi.css?v=20261026-metode-1"><link rel="stylesheet" href="perpindahan.css?v=4">
 </head>
 <body class="metode-page"><div class="app">
   <aside class="pp-kredit" aria-label="Pengembang dashboard">Versi pengembangan oleh <b>Agus Leo</b>, dibangun di atas Dashboard SETARA karya Athillah. <a href="./#tentang:d-kredit">Pembagian kerja</a></aside>
@@ -18,44 +18,93 @@
   </header>
   <main>
     <div class="metode-entete">
-      <h1>Bagaimana perpindahan kerja dihitung?</h1>
-      <p>Dua jabatan dianggap dekat kalau orangnya lebih sering saling pindah daripada yang diharapkan secara kebetulan. Aktivitas kerja yang sama dipakai sebagai tambahan petunjuk.</p>
-      <div class="metode-aksi"><a class="tombol-utama" href="perpindahan.html">Buka Perpindahan kerja</a><a class="tombol-kedua" href="perpindahan.html#metode">Bandingkan semua metode</a><a class="tombol-kedua" href="metode-jaringan.html">Metode kemiripan teks</a></div>
+      <h1>Bagaimana kedekatan jabatan diukur?</h1>
+      <p>Ada tujuh metode yang dibandingkan di laman Perpindahan kerja. Di sini dijelaskan ide tiap metode, cara menghitungnya, landasan penelitiannya, dan kelemahannya.</p>
+      <div class="metode-aksi"><a class="tombol-utama" href="perpindahan.html">Buka Perpindahan kerja</a><a class="tombol-kedua" href="perpindahan.html#metode">Bandingkan semua metode</a><a class="tombol-kedua" href="metode-jaringan.html">Rincian metode kemiripan teks</a></div>
     </div>
     <div class="metode-layout">
-      <nav class="metode-toc" aria-label="Daftar isi"><strong>Isi laman</strong><a href="#data">1. Data</a><a href="#skor">2. Cara menghitung skor</a><a href="#bukti">3. Kekuatan bukti</a><a href="#uji">4. Hasil uji</a><a href="#batas">5. Batasan</a></nav>
+      <nav class="metode-toc" aria-label="Daftar isi"><strong>Isi laman</strong><a href="#ringkas">1. Tujuh metode</a><a href="#data">2. Data</a><a href="#skor">3. Memakai perpindahan</a><a class="anak" href="#perpindahan">Perpindahan</a><a class="anak" href="#gabungan">Gabungan</a><a class="anak" href="#perpindahan-teks">Perpindahan + teks</a><a href="#isi-tugas">4. Memakai isi tugas</a><a class="anak" href="#teks">Kemiripan teks</a><a class="anak" href="#aktivitas">Aktivitas sama</a><a class="anak" href="#kegiatan">Jenis kegiatan</a><a class="anak" href="#tipe">Tipe tugas</a><a href="#contoh">5. Contoh</a><a href="#uji">6. Hasil uji</a><a href="#bukti">7. Kekuatan bukti</a><a href="#batas">8. Batasan</a><a href="#rujukan">9. Rujukan</a></nav>
       <article class="metode-contenu">
-        <section id="data"><h2>1. Data</h2>
+        <section id="ringkas"><h2>1. Tujuh metode, satu pertanyaan</h2>
+          <p>Semua metode di sini menjawab pertanyaan yang sama: seberapa dekat dua jabatan? Yang berbeda adalah buktinya. Ada dua kelompok.</p>
+          <ul><li><b>Memakai perpindahan nyata.</b> Dua jabatan dekat kalau pekerjanya memang sering pindah di antara keduanya.</li>
+          <li><b>Hanya memakai isi tugas.</b> Dua jabatan dekat kalau pekerjaan sehari-harinya mirip, walaupun belum tentu ada yang pindah.</li></ul>
+          <div class="metode-tabel"><table class="tabel"><thead><tr><th>Metode</th><th>Pertanyaan yang dijawab</th><th>Bahan</th><th>Skor uji</th></tr></thead><tbody>
+            <tr><td><a href="#gabungan">Gabungan</a><br>dipakai di Hasil utama</td><td>Apakah orangnya sering saling pindah, dan apakah aktivitasnya sama?</td><td>Sakernas dan tugas KBJI</td><td>0,567</td></tr>
+            <tr><td><a href="#perpindahan">Perpindahan</a></td><td>Apakah orangnya saling pindah lebih sering daripada kebetulan?</td><td>Sakernas</td><td>0,565</td></tr>
+            <tr><td><a href="#perpindahan-teks">Perpindahan + teks</a></td><td>Apakah orangnya sering saling pindah, dan apakah uraian tugasnya mirip?</td><td>Sakernas dan tugas KBJI</td><td>0,569</td></tr>
+            <tr><td><a href="#teks">Kemiripan teks</a><br>dipakai di Jaringan jabatan</td><td>Apakah kalimat uraian tugasnya bermakna mirip?</td><td>Tugas KBJI</td><td>0,542</td></tr>
+            <tr><td><a href="#aktivitas">Aktivitas sama</a></td><td>Apakah yang dikerjakan dan objeknya sama?</td><td>Tugas KBJI</td><td>0,536</td></tr>
+            <tr><td><a href="#kegiatan">Jenis kegiatan</a></td><td>Apakah campuran kegiatannya mirip?</td><td>Tugas KBJI</td><td>0,531</td></tr>
+            <tr><td><a href="#tipe">Tipe tugas</a></td><td>Apakah sama-sama rutin, manual, analitis, atau banyak berurusan dengan orang?</td><td>Tugas KBJI</td><td>0,525</td></tr></tbody></table></div>
+          <p>Skor uji 0,5 berarti sama dengan menebak acak. Cara mengujinya ada di <a href="#uji">bagian 6</a>.</p>
+        </section>
+        <section id="data"><h2>2. Data</h2>
           <ul><li><b>Perpindahan:</b> 16.073 responden Sakernas Agustus 2022. Kode jabatannya sekarang berbeda dari pekerjaan terakhir yang berhenti antara Februari 2020 dan Agustus 2022.</li>
           <li><b>Yang tidak dihitung:</b> 6.619 orang lain juga punya kode jabatan berbeda, tapi sudah mulai pekerjaan sekarang sebelum pekerjaan lamanya berhenti. Mereka mungkin punya dua pekerjaan lalu salah satunya berhenti, jadi belum tentu pindah. Versi pertama laman ini masih menghitung mereka.</li>
           <li><b>Aktivitas:</b> 3.190 uraian tugas untuk 425 jabatan KBJI 2014. Tiap tugas diberi kode kegiatan dan objek.</li>
           <li><b>Pembanding luar:</b> Sakernas Agustus 2025, yang hanya punya 9 golongan besar.</li></ul>
         </section>
-        <section id="skor"><h2>2. Cara menghitung skor</h2>
-          <ol><li>Hitung berapa orang yang pindah di antara tiap pasangan jabatan, dua arah.</li>
-          <li>Hitung perkiraan kalau tujuan dipilih acak oleh orang seprovinsi, sejenis kelamin, dan setingkat pendidikan.</li>
-          <li>Bagi yang pertama dengan yang kedua. Pasangan yang datanya sedikit ditarik ke pola golongan jabatannya dan ke kesamaan aktivitasnya, supaya satu atau dua orang tidak menghasilkan skor ekstrem.</li></ol>
+        <section id="skor"><h2>3. Metode yang memakai perpindahan nyata</h2>
+          <h3 id="perpindahan">Perpindahan</h3>
+          <p class="pp-tanya">Apakah orangnya saling pindah lebih sering daripada kebetulan?</p>
+          <dl class="pp-uraian"><dt>Idenya</dt><dd>Pekerja cenderung pindah ke tempat yang masih memakai keterampilannya. Jadi kalau banyak orang pindah di antara dua jabatan, kemungkinan ada kemampuan yang terbawa.</dd><dt>Kenapa tidak cukup menghitung orang</dt><dd>Jabatan yang ramai, misalnya pedagang, pasti banyak menerima pindahan dari mana saja. Karena itu jumlah orang yang pindah dibandingkan dengan perkiraan kalau tujuannya dipilih acak oleh orang seprovinsi, sejenis kelamin, dan setingkat pendidikan.</dd><dt>Cara menghitung</dt><dd><ol><li>Hitung orang yang pindah di antara dua jabatan, dua arah.</li><li>Hitung perkiraan acaknya.</li><li>Bagi yang pertama dengan yang kedua.</li><li>Kalau datanya sedikit, hasilnya ditarik ke pola golongan jabatannya.</li></ol></dd><dt>Contoh hitungan</dt><dd>Misalkan 10 orang pindah, padahal perkiraan acaknya 2. Hasil mentahnya 5 kali. Karena datanya sedikit, angka itu ditarik mendekati pola golongannya. Kalau pola golongannya 1, hasilnya menjadi sekitar 1,5 kali. Kalau datanya banyak, tarikannya kecil. Angka di contoh ini rekaan.</dd><dt>Landasan</dt><dd>Neffke dan Henning (2013) mengukur kedekatan keterampilan antarindustri dari arus pekerja yang melebihi perkiraan. Di sini idenya dipakai untuk jabatan. Gathmann dan Schönberg (2010) menemukan bahwa pekerja memang cenderung pindah ke jabatan yang tuntutan tugasnya mirip. Penyesuaian data tipisnya memakai model Gamma-Poisson, sekeluarga dengan yang dipakai DuMouchel (1999) untuk tabel besar yang banyak selnya kosong.</dd><dt>Kelemahan</dt><dd>Orang bisa pindah karena terpaksa, bukan karena cocok. Jabatan yang jarang muncul di sampel juga sulit dinilai.</dd></dl>
           <p class="metode-rumus">Skor = perpindahan yang terlihat ÷ perkiraan acak, setelah penyesuaian data tipis<br>1 = sama dengan acak, 2 = dua kali lebih sering</p>
-          <p>Penyesuaiannya memakai model Gamma-Poisson (empirical Bayes). Aktivitas yang jarang dimiliki jabatan lain diberi bobot lebih besar.</p>
+          <h3 id="gabungan">Gabungan</h3>
+          <p class="pp-tanya">Apakah orangnya sering saling pindah, dan apakah aktivitasnya sama?</p>
+          <dl class="pp-uraian"><dt>Idenya</dt><dd>Perpindahan nyata tetap menjadi bukti utama. Kesamaan aktivitas membantu waktu orang yang pindah terlalu sedikit untuk disimpulkan.</dd><dt>Cara menghitung</dt><dd>Sama dengan metode Perpindahan. Bedanya, data yang tipis ditarik ke pola golongan jabatan dan ke <a href="#aktivitas">kesamaan aktivitasnya</a>. Besar tarikan dari keduanya dipelajari dari data, bukan ditentukan sendiri.</dd><dt>Landasan</dt><dd>Gabungan dari landasan metode Perpindahan dan Aktivitas sama. Susunan gabungannya kami buat sendiri lalu diuji, bukan rumus baku dari satu penelitian.</dd><dt>Kelemahan</dt><dd>Tambahan aktivitas hanya menaikkan skor uji dari 0,565 ke 0,567. Hampir semua kekuatannya datang dari data perpindahan.</dd></dl>
+          <h3 id="perpindahan-teks">Perpindahan + teks</h3>
+          <p class="pp-tanya">Apakah orangnya sering saling pindah, dan apakah uraian tugasnya mirip?</p>
+          <dl class="pp-uraian"><dt>Idenya</dt><dd>Sama dengan Gabungan, tapi pembantunya kemiripan teks, bukan kesamaan aktivitas.</dd><dt>Cara menghitung</dt><dd>Embedding semua tugas satu jabatan dirata-ratakan, lalu dibandingkan dengan jabatan lain. Hasilnya dipakai untuk membantu data yang tipis.</dd><dt>Landasan</dt><dd>Gabungan dari landasan metode Perpindahan dan Kemiripan teks. Susunannya juga kami buat sendiri lalu diuji.</dd><dt>Kelemahan</dt><dd>Skornya paling tinggi, tapi alasan dua teks dianggap mirip tidak bisa dibaca langsung dari angkanya. Karena itu Hasil utama memakai Gabungan.</dd></dl>
         </section>
-        <section id="bukti"><h2>3. Kekuatan bukti</h2>
+        <section id="isi-tugas"><h2>4. Metode yang hanya memakai isi tugas</h2>
+          <p>Keempat metode ini memakai bahan yang sama, yaitu 3.190 uraian tugas di KBJI 2014. Bedanya di tingkat kerincian: dari kalimat utuh sampai lima tipe saja.</p>
+          <h3 id="teks">Kemiripan teks</h3>
+          <p class="pp-tanya">Apakah kalimat uraian tugasnya bermakna mirip?</p>
+          <dl class="pp-uraian"><dt>Idenya</dt><dd>“Menjahit bagian sepatu dengan mesin” dan “mengoperasikan mesin jahit untuk pakaian” memakai kata yang berbeda, tapi maknanya berdekatan. Model bahasa bisa menangkap itu.</dd><dt>Cara menghitung</dt><dd><ol><li>Tiap uraian tugas diubah menjadi deretan angka yang mewakili maknanya. Ini yang disebut embedding.</li><li>Semua pasangan tugas dari dua jabatan berbeda dibandingkan, lalu diambil 5% yang paling mirip.</li><li>Skor dua jabatan adalah porsi pasangan tugasnya yang masuk 5% itu.</li></ol></dd><dt>Landasan</dt><dd>Reimers dan Gurevych (2019) menunjukkan bahwa makna kalimat bisa dibandingkan lewat embedding dan kemiripan kosinus. Model yang dipakai di sini text-embedding-3-small. Metode ini dibuat Athillah, dan rinciannya ada di <a href="metode-jaringan.html">laman metodenya</a>.</dd><dt>Kelemahan</dt><dd>Kalimat yang mirip belum tentu berarti keterampilannya bisa dipindahkan. Izin kerja, alat, atau tingkat keahliannya bisa berbeda.</dd></dl>
+          <h3 id="aktivitas">Aktivitas sama</h3>
+          <p class="pp-tanya">Apakah yang dikerjakan dan objeknya sama?</p>
+          <dl class="pp-uraian"><dt>Idenya</dt><dd>Tiap tugas dipecah menjadi kegiatan dan objek, misalnya “mengoperasikan mesin” dan “kulit atau sepatu”. Dua jabatan dekat kalau punya pasangan yang sama.</dd><dt>Kenapa yang jarang lebih berarti</dt><dd>Mengoperasikan mesin secara umum ada di 109 jabatan, jadi tidak banyak memberi tahu. Mengoperasikan mesin untuk kulit atau sepatu cuma ada di 9 jabatan. Kalau dua jabatan sama-sama punya yang kedua, itu petunjuk yang jauh lebih kuat.</dd><dt>Cara menghitung</dt><dd>Tiap aktivitas yang sama diberi nilai 1 dibagi jumlah jabatan yang memilikinya. Nilainya dijumlahkan, lalu dibagi jumlah aktivitas dari jabatan yang aktivitasnya lebih banyak. Seluruhnya ada 713 aktivitas.</dd><dt>Landasan</dt><dd>Rumusnya mengikuti Mealy, del Rio-Chanona, dan Farmer (2018). Mereka menemukan bahwa orang lebih mungkin pindah ke jabatan dengan aktivitas kerja yang sama. Daftar aktivitas mereka memakai data Amerika Serikat. Daftar di sini disusun dari tugas KBJI.</dd><dt>Kelemahan</dt><dd>Objeknya dikenali lewat kata kunci, jadi kadang meleset.</dd></dl>
+          <h3 id="kegiatan">Jenis kegiatan</h3>
+          <p class="pp-tanya">Apakah campuran kegiatannya mirip?</p>
+          <dl class="pp-uraian"><dt>Idenya</dt><dd>Objeknya diabaikan. Yang dilihat hanya kegiatannya, misalnya mengoperasikan mesin, mencatat, memeriksa, mengajar, atau melayani.</dd><dt>Cara menghitung</dt><dd>Tiap jabatan diringkas menjadi porsi 28 jenis kegiatan. Dua jabatan dekat kalau susunan porsinya mirip, diukur dengan kemiripan kosinus.</dd><dt>Landasan</dt><dd>Membandingkan jabatan dari campuran tugasnya adalah pendekatan Gathmann dan Schönberg (2010). Daftar 28 kegiatannya kami susun sendiri untuk tugas KBJI.</dd><dt>Kelemahan</dt><dd>Dua jabatan bisa sama-sama mengoperasikan mesin, padahal bahan dan keahliannya berbeda.</dd></dl>
+          <h3 id="tipe">Tipe tugas</h3>
+          <p class="pp-tanya">Apakah sama-sama rutin, manual, analitis, atau banyak berurusan dengan orang?</p>
+          <dl class="pp-uraian"><dt>Idenya</dt><dd>Tiap tugas dimasukkan ke salah satu dari lima tipe: <ul><li><b>Rutin manual</b>, misalnya mengoperasikan mesin jahit.</li><li><b>Rutin kognitif</b>, misalnya mencatat atau menghitung.</li><li><b>Nonrutin manual</b>, misalnya membersihkan atau mengemudi.</li><li><b>Nonrutin analitis</b>, misalnya merancang.</li><li><b>Nonrutin interaktif</b>, misalnya mengajar atau bernegosiasi.</li></ul></dd><dt>Cara menghitung</dt><dd>Tiap jabatan diringkas menjadi porsi lima tipe itu, lalu dibandingkan dengan kemiripan kosinus.</dd><dt>Landasan</dt><dd>Pembagian rutin dan nonrutin berasal dari Autor, Levy, dan Murnane (2003), yang meneliti jenis tugas yang bisa digantikan komputer.</dd><dt>Kelemahan</dt><dd>Terlalu kasar untuk mencari tujuan pindah. Banyak jabatan operator mesin nilainya hampir sama. Tipe ini dibuat untuk membaca paparan teknologi, bukan perpindahan kerja.</dd></dl>
+        </section>
+        <section id="contoh"><h2>5. Contoh: tujuan dari Operator Mesin Jahit</h2>
+          <p>Dua tujuan ini dinilai sangat berbeda, tergantung metodenya.</p>
+          <div class="metode-tabel"><table class="tabel"><thead><tr><th>Metode</th><th>Operator Mesin Pembuat Sepatu</th><th>Operator Mesin Pengolahan Kayu</th></tr></thead><tbody>
+            <tr><td>Perpindahan</td><td>Peringkat 1. Perpindahannya 2,1 kali perkiraan acak.</td><td>Peringkat 2. Perpindahannya 1,7 kali perkiraan acak, tapi lebih banyak ditopang pola golongan.</td></tr>
+            <tr><td>Gabungan</td><td>Peringkat 1. Naik ke 2,2 kali karena aktivitasnya juga sama.</td><td>Peringkat 3, dengan 1,7 kali.</td></tr>
+            <tr><td>Perpindahan + teks</td><td>Peringkat 1, dengan 2,1 kali.</td><td>Peringkat 3, dengan 1,7 kali.</td></tr>
+            <tr><td>Kemiripan teks</td><td>Peringkat 1. Dari 24 pasangan tugas, 22 masuk yang paling mirip.</td><td>Peringkat 27. Dari 40 pasangan, 12 masuk.</td></tr>
+            <tr><td>Aktivitas sama</td><td>Peringkat 1. Tujuh aktivitas sama, termasuk yang jarang seperti mengoperasikan mesin untuk kulit atau sepatu.</td><td>Peringkat 43. Lima aktivitas sama, tapi semuanya umum.</td></tr>
+            <tr><td>Jenis kegiatan</td><td>Peringkat 9.</td><td>Peringkat 13.</td></tr>
+            <tr><td>Tipe tugas</td><td>Peringkat 10. Hampir semua tugasnya rutin manual.</td><td>Peringkat 47. Sekitar setengah tugasnya rutin manual.</td></tr></tbody></table></div>
+          <p><b>Cara membacanya:</b> pembuat sepatu masuk sepuluh besar di semua metode, jadi alasannya kuat dari sisi perpindahan maupun isi tugas. Pengolahan kayu tinggi di metode perpindahan saja. Isi tugasnya tidak terlalu mirip, jadi kedekatannya mungkin datang dari hal lain, misalnya sama-sama bekerja di pabrik. Itu dugaan, bukan hasil hitungan.</p>
+          <p>Coba jabatan lain di <a href="perpindahan.html#8153/metode">tab Bandingkan 7 metode</a>.</p>
+        </section>
+        <section id="uji"><h2>6. Hasil uji</h2>
+          <p>Sebagian orang disisihkan dulu, lalu tiap metode diminta menebak ke jabatan mana mereka pindah. Tiap tujuan yang benar-benar dipilih diadu dengan tujuan orang lain yang profilnya sama. Skor 0,567 berarti tujuan yang benar menang kira-kira 57 dari 100 kali. Skor 0,5 berarti sama dengan menebak acak.</p>
+          <p>Selisih antarmetode kecil. Pilihan orang juga ditentukan hal yang tidak diukur di sini, seperti lowongan, kenalan, dan upah.</p>
+          <div id="pp-uji" class="pp-uji"></div>
+          <p class="pp-kaki">Garis: rentang 95%. Sumber: Sakernas Agustus 2022, BPS; diolah penulis.</p>
+          <ul><li>Gabungan unggul 0,025 atas kemiripan teks (rentang 95%: 0,017 sampai 0,034). Bedanya konsisten tapi kecil.</li>
+          <li>Aktivitas sama, Jenis kegiatan, dan Tipe tugas skornya di bawah Kemiripan teks.</li>
+          <li>Perpindahan + teks sedikit lebih baik daripada Gabungan, jadi kemiripan teks masih berguna. Gabungan dipakai di Hasil utama karena tiap angkanya bisa ditelusuri.</li>
+          <li>Pada data 2025, Gabungan dan Kemiripan teks sama-sama 0,527. Keunggulan Gabungan belum terbukti di tahun lain. Perpindahan + teks lebih tinggi di sana, 0,539.</li>
+          <li>Sepuluh tujuan teratas menurut Gabungan dipilih 1,61 kali lebih sering daripada perkiraan acak, kemiripan teks 1,46 kali, data acak 1,06 sampai 1,09. Sepuluh tujuan itu memuat 16% perpindahan nyata.</li></ul>
+        </section>
+        <section id="bukti"><h2>7. Kekuatan bukti</h2>
+          <p>Label ini dihitung dari metode Gabungan.</p>
           <div class="metode-tabel"><table class="tabel"><thead><tr><th>Label</th><th>Syarat</th><th>Cara memakai</th></tr></thead><tbody>
             <tr><td>Terlihat langsung</td><td>Batas bawah rentang 90% di atas 1, dan sedikitnya 5 orang di sampel pindah di antara dua jabatan itu</td><td>Bukti paling kuat di sini</td></tr>
             <tr><td>Pola golongan jabatan</td><td>Batas bawah di atas 1, tapi kurang dari 5 orang</td><td>Petunjuk. Buktinya datang dari jabatan lain yang segolongan</td></tr>
             <tr><td>Lemah</td><td>Belum bisa dibedakan dari acak</td><td>Jangan dijadikan saran</td></tr></tbody></table></div>
           <p>Ada 177 tujuan yang terlihat langsung dan 2.401 yang didukung pola golongan. Waktu tujuan orang sengaja diacak, aturan yang sama masih meloloskan rata-rata 41 pasangan. Pada data asli dengan ukuran yang sama ada sekitar 1.835, jadi salah capnya kira-kira 2%.</p>
         </section>
-        <section id="uji"><h2>4. Hasil uji</h2>
-          <p>Tiap metode menebak tujuan orang yang datanya disisihkan. Skornya peluang tujuan yang benar-benar dipilih dinilai lebih dekat daripada tujuan orang lain yang profilnya sama. Skor 0,5 berarti sama dengan menebak acak.</p>
-          <div id="pp-uji" class="pp-uji"></div>
-          <p class="pp-kaki">Garis: rentang 95%. Sumber: Sakernas Agustus 2022, BPS; diolah penulis.</p>
-          <ul><li>Gabungan 1+2 unggul 0,025 atas kemiripan teks (rentang 95%: 0,017 sampai 0,034). Bedanya konsisten tapi kecil.</li>
-          <li>Metode 2 dan metode 3 yang berdiri sendiri skornya di bawah kemiripan teks.</li>
-          <li>Metode 1 ditambah kemiripan teks sedikit lebih baik daripada Gabungan 1+2, jadi kemiripan teks masih berguna. Gabungan 1+2 dipakai karena tiap angkanya bisa ditelusuri.</li>
-          <li>Pada data 2025, Gabungan 1+2 dan kemiripan teks sama-sama 0,527. Keunggulannya belum terbukti di tahun lain. Metode 1 ditambah kemiripan teks lebih tinggi di sana, 0,539.</li>
-          <li>Sepuluh tujuan teratas dipilih 1,61 kali lebih sering daripada perkiraan acak, kemiripan teks 1,46 kali, data acak 1,06 sampai 1,09. Sepuluh tujuan itu memuat 16% perpindahan nyata.</li></ul>
-        </section>
-        <section id="batas"><h2>5. Batasan</h2>
+        <section id="batas"><h2>8. Batasan</h2>
           <ul><li>Yang terlihat adalah perpindahan yang terjadi, bukan yang terbaik untuk pekerja. Sebagian orang pindah karena terpaksa.</li>
           <li>Periodenya mencakup pandemi.</li>
           <li>Orang yang memang pindah tapi masa kerjanya sempat tumpang tindih ikut tidak dihitung.</li>
@@ -67,6 +116,14 @@
           <li>Median upah dan lama sekolah dikosongkan bila sampelnya di bawah 30. Jumlah orang yang pindah hanya ditampilkan dalam kelompok.</li>
           <li>Tujuh kode KBJI (0xxx, 1439, 3139, 3435, 5249, 7319, 8189) tidak punya daftar tugas, jadi tidak tercakup.</li></ul>
         </section>
+        <section id="rujukan"><h2>9. Rujukan</h2>
+          <ul class="pp-rujukan"><li>Autor, D., Levy, F., dan Murnane, R. (2003). The Skill Content of Recent Technological Change: An Empirical Exploration. <i>Quarterly Journal of Economics</i>, 118(4), 1279–1333. <a href="https://www.nber.org/papers/w8337">Versi kertas kerja</a></li>
+          <li>DuMouchel, W. (1999). Bayesian Data Mining in Large Frequency Tables, with an Application to the FDA Spontaneous Reporting System. <i>The American Statistician</i>, 53(3), 177–190. <a href="https://doi.org/10.1080/00031305.1999.10474456">DOI</a></li>
+          <li>Gathmann, C., dan Schönberg, U. (2010). How General Is Human Capital? A Task-Based Approach. <i>Journal of Labor Economics</i>, 28(1), 1–49. <a href="https://doi.org/10.1086/649786">DOI</a></li>
+          <li>Mealy, P., del Rio-Chanona, R. M., dan Farmer, J. D. (2018). What You Do at Work Matters: New Lenses on Labour. Kertas kerja. <a href="https://www.bennettschool.cam.ac.uk/wp-content/uploads/2020/12/What_you_do_at_work_matters.pdf">PDF</a></li>
+          <li>Neffke, F., dan Henning, M. (2013). Skill Relatedness and Firm Diversification. <i>Strategic Management Journal</i>, 34(3), 297–316. <a href="https://doi.org/10.1002/smj.2014">DOI</a></li>
+          <li>Reimers, N., dan Gurevych, I. (2019). Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. <i>EMNLP-IJCNLP 2019</i>, 3982–3992. <a href="https://aclanthology.org/D19-1410">Naskah</a></li></ul>
+        </section>
       </article>
     </div>
   </main>
@@ -77,7 +134,7 @@
   function t(){b.textContent=a.getAttribute('data-theme')==='dark'?'Tema terang':'Tema gelap';}
   b.onclick=function(){var x=a.getAttribute('data-theme')==='dark'?'light':'dark';a.setAttribute('data-theme',x);try{localStorage.setItem('tema-dashboard',x);}catch(_){}t();};t();
   var f=function(v){return v.toLocaleString('id-ID',{minimumFractionDigits:3,maximumFractionDigits:3});},p=function(v){return (v-.5)/.1*100;};
-  fetch('data/perpindahan.json?v=2').then(function(r){return r.json();}).then(function(d){
+  fetch('data/perpindahan.json?v=4').then(function(r){return r.json();}).then(function(d){
     document.getElementById('pp-uji').innerHTML='<div class="pp-sumbu" aria-hidden="true"><div></div><div class="pp-rel"><span style="left:0;transform:none">0,50 = acak</span><span style="left:50%">0,55</span><span style="left:100%;transform:translateX(-100%)">0,60</span></div><div></div></div>'+
       d.uji.map(function(u){return '<div class="pp-baris'+(u[4]?' utama':'')+'" title="Rentang 95%: '+f(u[2])+' sampai '+f(u[3])+'"><div><b>'+u[0]+'</b></div><div class="pp-rel"><i class="pp-rentang" style="left:'+p(u[2])+'%;width:'+(p(u[3])-p(u[2]))+'%"></i><i class="pp-titik'+(u[4]?'':' b1')+'" style="left:'+p(u[1])+'%"></i></div><div class="pp-nilai">'+f(u[1])+'</div></div>';}).join('');
   });

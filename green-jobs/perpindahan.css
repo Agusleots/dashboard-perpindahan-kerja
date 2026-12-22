@@ -105,6 +105,16 @@
 .pp-arti dt{display:flex;justify-content:space-between;gap:8px;font-weight:700;border-top:1px solid var(--border);padding-top:7px;}
 .pp-arti dt span{font-weight:400;font-variant-numeric:tabular-nums;}
 .pp-arti dd{margin:1px 0 8px;color:var(--ink-2);}
+/* penjelasan tiap metode */
+.metode-toc .anak{padding:4px 8px 4px 22px;font-size:12.8px;color:var(--ink-2);}
+.metode-contenu h3[id]{font-size:19px;margin:30px 0 4px;scroll-margin-top:90px;}
+.metode-contenu .pp-tanya{color:var(--ink-2);font-style:italic;margin-bottom:10px;}
+.pp-uraian{display:grid;grid-template-columns:150px minmax(0,1fr);margin:0 0 18px;border-bottom:1px solid var(--border);}
+.pp-uraian dt,.pp-uraian dd{border-top:1px solid var(--border);padding:9px 0;margin:0;}
+.pp-uraian dt{font-weight:700;font-size:14px;padding-right:14px;}
+.pp-uraian dd ol,.pp-uraian dd ul{margin:4px 0 0;padding-left:20px;}
+.pp-uraian dd li{margin:0 0 4px;}
+@media(max-width:600px){.pp-uraian{grid-template-columns:minmax(0,1fr);}.pp-uraian dt{padding-bottom:0;}.pp-uraian dd{border-top:0;padding-top:2px;}}
 @media(max-width:1120px){.pp-tata{grid-template-columns:230px minmax(0,1fr);}.pp-kanan{grid-column:1/-1;}}
 @media(max-width:760px){
   .pp{padding:18px 14px 36px;}.pp-tata{grid-template-columns:minmax(0,1fr);gap:14px;}.pp-angka{grid-template-columns:1fr 1fr;}

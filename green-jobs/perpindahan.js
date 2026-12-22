@@ -128,13 +128,13 @@
   /* ------------------------------------------------ bandingkan metode. Data: data/metode.json, dimuat saat tab dibuka
      M.atas[asal][metode] = indeks sepuluh tujuan teratas; tiga metode pertama memakai perpindahan, empat sisanya hanya isi tugas */
   var METODE = [
-    ['Gabungan', 'Perpindahan nyata, dibantu kesamaan aktivitas. Ini yang dipakai di Hasil utama.'],
-    ['Perpindahan', 'Orangnya lebih sering saling pindah daripada perkiraan acak.'],
-    ['Perpindahan + teks', 'Perpindahan nyata, dibantu kemiripan teks tugas.'],
-    ['Kemiripan teks', 'Kalimat uraian tugasnya mirip menurut model bahasa. Ini yang dipakai di laman Jaringan jabatan.'],
-    ['Aktivitas sama', 'Kegiatan dan objek kerjanya sama. Aktivitas yang jarang diberi bobot lebih besar.'],
-    ['Jenis kegiatan', 'Porsi 28 jenis kegiatannya mirip.'],
-    ['Tipe tugas', 'Porsi lima tipe tugasnya mirip: rutin manual, rutin kognitif, nonrutin manual, nonrutin analitis, dan nonrutin interaktif.']], ARUS = 3;
+    ['Gabungan', 'Perpindahan nyata, dibantu kesamaan aktivitas. Ini yang dipakai di Hasil utama.', 'gabungan'],
+    ['Perpindahan', 'Orangnya lebih sering saling pindah daripada perkiraan acak.', 'perpindahan'],
+    ['Perpindahan + teks', 'Perpindahan nyata, dibantu kemiripan teks tugas.', 'perpindahan-teks'],
+    ['Kemiripan teks', 'Kalimat uraian tugasnya mirip menurut model bahasa. Ini yang dipakai di laman Jaringan jabatan.', 'teks'],
+    ['Aktivitas sama', 'Kegiatan dan objek kerjanya sama. Aktivitas yang jarang diberi bobot lebih besar.', 'aktivitas'],
+    ['Jenis kegiatan', 'Porsi 28 jenis kegiatannya mirip.', 'kegiatan'],
+    ['Tipe tugas', 'Porsi lima tipe tugasnya mirip: rutin manual, rutin kognitif, nonrutin manual, nonrutin analitis, dan nonrutin interaktif.', 'tipe']], ARUS = 3;
   function gambarBanding(){
     if(!M){
       $('pp-tengah').innerHTML = '<p>Memuat data…</p>'; $('pp-kanan').innerHTML = '';
@@ -147,7 +147,7 @@
       $('pp-tengah').innerHTML = '<h2>Tujuh cara mengukur kedekatan jabatan</h2><p class="pp-kecil">Skor menunjukkan seberapa baik tiap metode menebak tujuan pindah orang yang datanya disisihkan. 0,5 berarti sama dengan menebak acak.</p>' +
         '<div class="pp-uji"><div class="pp-sumbu" aria-hidden="true"><div></div><div class="pp-rel"><span style="left:0;transform:none">0,50 = acak</span><span style="left:50%">0,55</span><span style="left:100%;transform:translateX(-100%)">0,60</span></div><div></div></div>' +
         METODE.map(function(m, i){ return [m, M.skor[i], i]; }).sort(function(a, b){ return b[1][0] - a[1][0]; }).map(function(x){ var u = x[1];
-          return '<div class="pp-baris' + (x[2] ? '' : ' utama') + '"><div><b>' + x[0][0] + '</b><span class="pp-ket">' + x[0][1] + '</span></div><div class="pp-rel"><i class="pp-rentang" style="left:' + pj(u[1]) + '%;width:' + (pj(u[2]) - pj(u[1])) + '%"></i><i class="pp-titik' + (x[2] ? ' b1' : '') + '" style="left:' + pj(u[0]) + '%"></i></div><div class="pp-nilai">' + angka(u[0], 3) + '</div></div>'; }).join('') + '</div>' +
+          return '<div class="pp-baris' + (x[2] ? '' : ' utama') + '"><div><b><a href="metode-perpindahan.html#' + x[0][2] + '">' + x[0][0] + '</a></b><span class="pp-ket">' + x[0][1] + '</span></div><div class="pp-rel"><i class="pp-rentang" style="left:' + pj(u[1]) + '%;width:' + (pj(u[2]) - pj(u[1])) + '%"></i><i class="pp-titik' + (x[2] ? ' b1' : '') + '" style="left:' + pj(u[0]) + '%"></i></div><div class="pp-nilai">' + angka(u[0], 3) + '</div></div>'; }).join('') + '</div>' +
         '<p class="pp-kaki">Garis: rentang 95%. Sumber: Sakernas Agustus 2022, BPS; diolah penulis.</p>';
       $('pp-kanan').innerHTML = '<h3>Bandingkan untuk satu jabatan</h3><p>Cari jabatan di kolom Jabatan asal, atau mulai dari sini.</p><div class="pp-contoh">' + ['8153', '5223', '9329', '6111', '8322', '4110'].filter(function(k){ return idx(k) >= 0; }).map(function(k){ return '<button type="button" class="pp-tombol" data-i="' + idx(k) + '">' + esc(pendek(D.jabatan[idx(k)][1])) + '</button>'; }).join('') + '</div>';
       return;
@@ -174,7 +174,7 @@
       '<div class="pp-aksi">' + (urut >= 0 ? '<button type="button" class="pp-tombol" id="pp-semua-metode">Kembali ke semua metode</button>' : sisa || semua ? '<button type="button" class="pp-tombol" id="pp-lagi">' + (semua ? 'Ringkas lagi' : 'Tampilkan ' + sisa + ' jabatan lainnya') + '</button>' : '') + '</div>' +
       '<ul class="pp-kunci" aria-label="Bukti dari perpindahan nyata">' + [2, 1, 0].map(function(b){ return '<li><i class="pp-titik b' + b + '"></i>' + BUKTI[b] + '</li>'; }).join('') + '</ul>' +
       '<p class="pp-kaki">Tanda di depan nama menunjukkan kekuatan bukti dari perpindahan nyata menurut metode Gabungan. Masuk sepuluh teratas belum tentu terbukti. Tiga metode pertama memakai data perpindahan yang sama, jadi wajar kalau hasilnya mirip. Sumber: Sakernas Agustus 2022, BPS, dan KBJI 2014; diolah penulis.</p>';
-    $('pp-kanan').innerHTML = '<h3>Arti tiap metode</h3><dl class="pp-arti">' + METODE.map(function(m, i){ return '<dt>' + m[0] + '<span>' + angka(M.skor[i][0], 3) + '</span></dt><dd>' + m[1] + '</dd>'; }).join('') + '</dl><p>Angka di kanan adalah skor uji. 0,5 berarti sama dengan menebak acak. <a href="metode-perpindahan.html#uji">Lihat semua uji</a></p>';
+    $('pp-kanan').innerHTML = '<h3>Arti tiap metode</h3><dl class="pp-arti">' + METODE.map(function(m, i){ return '<dt><a href="metode-perpindahan.html#' + m[2] + '">' + m[0] + '</a><span>' + angka(M.skor[i][0], 3) + '</span></dt><dd>' + m[1] + '</dd>'; }).join('') + '</dl><p>Klik nama metode untuk membaca ide, cara hitung, dan landasannya. Angka di kanan adalah skor uji. 0,5 berarti sama dengan menebak acak. <a href="metode-perpindahan.html#uji">Lihat semua uji</a></p>';
     $('pp-tengah').querySelectorAll('[data-m]').forEach(function(b){ b.onclick = function(){ var m = +b.dataset.m; urut = urut === m ? -1 : m; gambarBanding(); $('pp-tengah').querySelector('[data-m="' + m + '"]').focus(); }; });
     if($('pp-lagi')) $('pp-lagi').onclick = function(){ semua = !semua; gambarBanding(); };
     if($('pp-semua-metode')) $('pp-semua-metode').onclick = function(){ urut = -1; gambarBanding(); };
@@ -203,7 +203,7 @@
   $('pp-cari').addEventListener('input', function(){ $('pp-cari-pesan').textContent = ''; cari(false); });
   $('pp-cari').addEventListener('keydown', function(e){ if(e.key === 'Enter') cari(true); });
   $('pp-cari').addEventListener('focus', function(){ this.select(); });
-  fetch('data/perpindahan.json?v=2').then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(d){
+  fetch('data/perpindahan.json?v=4').then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(d){
     D = d; $('pp-daftar').innerHTML = D.jabatan.map(function(j){ return '<option value="' + esc(j[0] + ' ' + j[1]) + '">'; }).join('');
     addEventListener('hashchange', dariAlamat); addEventListener('popstate', dariAlamat); dariAlamat();
   }).catch(function(e){ console.error(e); $('pp-tengah').innerHTML = '<div class="pp-pesan">Data gagal dimuat. Muat ulang halaman, dan pastikan dibuka lewat server, bukan langsung dari berkas.</div>'; });
