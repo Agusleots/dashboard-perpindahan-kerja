@@ -1,0 +1,189 @@
+{
+  "documentation_date": "2026-10-26",
+  "data_generated_at_utc": "2026-09-30T09:21:29.971142+00:00",
+  "basis": "Peringkat cosine global; bukan jaringan yang telah lolos full review transferabilitas",
+  "population_task_pairs": 5074747,
+  "task_count": 3190,
+  "occupation_count": 425,
+  "scenarios": {
+    "1": {
+      "requested_rank_count": 50748,
+      "included_count_with_boundary_ties": 50749,
+      "actual_share_percent": 1.00003014928626,
+      "technical_boundary_cosine": 0.5976120829582214,
+      "full_precision_included_count": 50748,
+      "detail_boundary_cosine_6dp": 0.597612,
+      "occupation_edge_count": 17080,
+      "connected_occupation_count": 425,
+      "share_of_all_possible_occupation_edges_percent": 18.956714761376247,
+      "mean_task_matches_per_edge": 2.971252927400468,
+      "median_task_matches_per_edge": 2.0,
+      "max_task_matches_on_edge": 79
+    },
+    "5": {
+      "requested_rank_count": 253738,
+      "included_count_with_boundary_ties": 253738,
+      "actual_share_percent": 5.000012808520307,
+      "technical_boundary_cosine": 0.5157150626182556,
+      "occupation_edge_count": 46978,
+      "connected_occupation_count": 425,
+      "share_of_all_possible_occupation_edges_percent": 52.13984461709212,
+      "mean_task_matches_per_edge": 5.4012090765890415,
+      "median_task_matches_per_edge": 3.0,
+      "max_task_matches_on_edge": 114
+    },
+    "10": {
+      "requested_rank_count": 507475,
+      "included_count_with_boundary_ties": 507475,
+      "actual_share_percent": 10.000005911624758,
+      "technical_boundary_cosine": 0.47736790776252747,
+      "occupation_edge_count": 64039,
+      "connected_occupation_count": 425,
+      "share_of_all_possible_occupation_edges_percent": 71.07547169811322,
+      "mean_task_matches_per_edge": 7.924467902371992,
+      "median_task_matches_per_edge": 5.0,
+      "max_task_matches_on_edge": 131
+    },
+    "15": {
+      "requested_rank_count": 761213,
+      "included_count_with_boundary_ties": 761213,
+      "actual_share_percent": 15.000018720145064,
+      "technical_boundary_cosine": 0.45335960388183594,
+      "occupation_edge_count": 73327,
+      "connected_occupation_count": 425,
+      "share_of_all_possible_occupation_edges_percent": 81.38401775804661,
+      "mean_task_matches_per_edge": 10.381073820011729,
+      "median_task_matches_per_edge": 7.0,
+      "max_task_matches_on_edge": 139
+    }
+  },
+  "robustness": {
+    "top5_vs_top10": {
+      "retained_from_stricter_count": 46978,
+      "new_edges_in_broader_scenario": 17061,
+      "jaccard_edge_overlap": 0.7335842221146489
+    },
+    "top10_vs_top15": {
+      "retained_from_stricter_count": 64039,
+      "new_edges_in_broader_scenario": 9288,
+      "jaccard_edge_overlap": 0.8733345152535901
+    },
+    "top5_vs_top15": {
+      "retained_from_stricter_count": 46978,
+      "new_edges_in_broader_scenario": 26349,
+      "jaccard_edge_overlap": 0.6406644210181789
+    },
+    "top1_vs_top5": {
+      "retained_from_stricter_count": 17080,
+      "new_edges_in_broader_scenario": 29898,
+      "jaccard_edge_overlap": 0.36357443909915277
+    }
+  },
+  "attribute_provenance": {
+    "occupation_labels": "Nama jabatan Bahasa Indonesia dari metadata KBJI dashboard.",
+    "green_status": "Labor Analysis/03_output/Greenjob_categori.dta",
+    "green_task_intensity": "Labor Analysis/01_input/Green occupations_kategori.xlsx",
+    "sector_availability": "05_output/excel/check_kak_reksa_2026-09-30/Tabulasi_425_KBJI_menurut_Sektor_Sakernas_2022.xlsx",
+    "sector_note": "Label sektor memakai Keputusan akhir pada workbook review 425 KBJI. Bukti Sakernas 2022 tetap disimpan sebagai konteks, tetapi keputusan final juga memasukkan review substantif dua agen dan keputusan pengguna."
+  },
+  "embedding": {
+    "model_requested": "text-embedding-3-small",
+    "dimensions": 1536,
+    "shape": [
+      3190,
+      1536
+    ],
+    "unique_embedding_texts": 3035,
+    "input_sha256": "05023071f2cee58fc6bc6841878f054c2d77dcdc252ba9a59a9e4d02069b8222",
+    "matrix_sha256": "63f389e6531f4b4178be06529904a7c85429fa8dd02fe25ae9100b4b49435f96",
+    "metadata_sha256": "3ae0f15835d802cd10721c1c080b180e9fb42ee4ec8014c979f5ad010478957d"
+  },
+  "actual_embedded_payload_gzip_sha256": "32b1afa50fd764a58e0aff3865cfffa93f7ab67da2a2b2e6b4cf2de2a6f7a17f",
+  "example": {
+    "origin": "4322",
+    "destination": "1321",
+    "origin_tasks": 5,
+    "destination_tasks": 12,
+    "edge": {
+      "source": "1321",
+      "target": "4322",
+      "count1": 25,
+      "ratio1": 0.416667,
+      "source_tasks1": 9,
+      "target_tasks1": 5,
+      "count5": 44,
+      "count10": 48,
+      "count15": 51,
+      "ratio5": 0.733333,
+      "ratio10": 0.8,
+      "ratio15": 0.85,
+      "max_cosine": 0.767,
+      "source_tasks5": 11,
+      "target_tasks5": 5,
+      "source_tasks10": 11,
+      "target_tasks10": 5,
+      "source_tasks15": 12,
+      "target_tasks15": 5,
+      "possible_task_pairs": 60
+    }
+  },
+  "ranking_rules": {
+    "eligible": "count > 0; digit tujuan <= digit asal; status tujuan sesuai filter",
+    "global_count": "sum counts of up to five best eligible destinations",
+    "global_ratio": "mean ratios of up to five best eligible destinations; divide by actual number available",
+    "no_candidates": "global score 0; individual destination ranking excludes absent edges",
+    "ties": "candidate selection: score/count/ratio/max cosine descending, code ascending; final displayed ranking: score then code"
+  },
+  "upstream_evidence": [
+    {
+      "path": "01_input/kbji/kbji_2014_tugas_4_digit.xlsx",
+      "sha256": "3df87b5b410a243f1d159b85efbfb9cc0aa9cb5a527b1347a7823a6c11e82960"
+    },
+    {
+      "path": "04_intermediate/cleaned_tasks/kbji_tasks_cleaned_v3_final.csv",
+      "sha256": "05023071f2cee58fc6bc6841878f054c2d77dcdc252ba9a59a9e4d02069b8222"
+    },
+    {
+      "path": "04_intermediate/embeddings/kbji_tasks_cleaned_v3_manifest.json",
+      "sha256": "6be45a7cb2fd751b38694fb72d7bf919cc2614b637bfc5d3dce318df8731f3fc"
+    },
+    {
+      "path": "03_code/19_embed_cleaned_tasks_v3.py",
+      "sha256": "5c6948fe437135d8f8800efed6706bcaa02069a00953d3eddc6a941b638ee274"
+    },
+    {
+      "path": "03_code/21_compute_global_cosine_v3.py",
+      "sha256": "bf046acab9d7d20b1e8274e67cf69f7fcc2e7a2417b1577bbdcc828fcc6aa6b0"
+    },
+    {
+      "path": "03_code/22_verify_global_cosine_v3.py",
+      "sha256": "d362ab24fecde4f592f9f9556e22c90779277119fe1b57abc53a42b832efaa6a"
+    },
+    {
+      "path": "03_code/41_build_network_scenarios_5_10_15.py",
+      "sha256": "5824b391ea95bb25946276919973f650e7405734e304c49cfaabee1a266e15a7"
+    },
+    {
+      "path": "03_code/49_prepare_v2_transition_dashboard_data.py",
+      "sha256": "71d08e1b6f734d4d4ab7b479d72cf77a3575476578261e859332da1bb6c59e97"
+    },
+    {
+      "path": "08_docs/DECISIONS.md",
+      "sha256": "86d68d25b9c48acf6f584dd2c814abc5eba17f87c6e3029f1bf1cce2a8bab528"
+    },
+    {
+      "path": "05_output/dashboard/v2.0_transition-candidates/DECISIONS.md",
+      "sha256": "7663f22f7909875cbd4bf348a3549ee15c034fa15f64bfb641bb8fa3e998ab62"
+    }
+  ],
+  "site_code": [
+    {
+      "path": "setara/jaringan-dashboard.js",
+      "sha256": "04d9a095e8dfbd5091e5f66a01a65e019b159481cc0487ba4b9c1d51c7053fe9"
+    },
+    {
+      "path": "setara/jaringan-visual.js",
+      "sha256": "616fc4713f2ffc5d3e4a1cee5505f818c736be373b6420201c931578a874999b"
+    }
+  ]
+}

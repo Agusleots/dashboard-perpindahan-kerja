@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
+  <title>Perpindahan kerja antarjabatan di Indonesia</title>
+  <script>try{var t=localStorage.getItem('tema-dashboard');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(_){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@400;700;900&display=swap">
+  <link rel="stylesheet" href="gaya-dashboard.css"><link rel="stylesheet" href="metodologi.css?v=20261026-metode-1"><link rel="stylesheet" href="perpindahan.css?v=1">
+</head>
+<body class="metode-page"><div class="app">
+  <aside class="pp-kredit" aria-label="Pengembang dashboard">Versi pengembangan oleh <b>Agus Leo</b>, dibangun di atas Dashboard SETARA karya Athillah. <a href="./#tentang:d-kredit">Pembagian kerja</a></aside>
+  <header class="topbar">
+    <span class="pelat-logo pelat-atas"><a href="./#ringkasan"><img src="../gambar/logo-uiii.png" alt="Universitas Islam Internasional Indonesia"></a><a href="./#ringkasan"><img src="../gambar/logo-komitmen.png" alt="KOMITMEN"></a></span>
+    <nav class="tab-hal" aria-label="Halaman"><a href="./#ringkasan">Ringkasan</a><a href="setara/#peta/32">Peta</a><a href="./#diagram">Analisis</a><a href="./#tabel">Tabel</a><a href="setara/#jaringan">Jaringan jabatan</a><a class="aktif" aria-current="page" href="perpindahan.html">Perpindahan kerja</a><a href="setara/#matriks">Matriks upah</a><a href="./#tentang">Tentang data</a></nav>
+    <button class="tombol-tema" id="pp-tema" type="button"></button>
+  </header>
+  <main class="pp">
+    <div class="pp-kepala">
+      <h1>Ke mana pekerja benar-benar pindah jabatan?</h1>
+      <p>Dihitung dari 22.692 orang yang berganti jabatan menurut Sakernas Agustus 2022, ditambah aktivitas kerja yang sama. <a href="metode-perpindahan.html">Cara menghitung dan hasil ujinya</a></p>
+    </div>
+    <div class="pp-tata">
+      <aside class="pp-atur" aria-label="Pilihan">
+        <label for="pp-cari">Jabatan asal</label>
+        <input id="pp-cari" list="pp-daftar" placeholder="Ketik nama atau kode KBJI" autocomplete="off">
+        <datalist id="pp-daftar"></datalist>
+        <p id="pp-cari-pesan" class="pp-kecil" role="status"></p>
+        <button type="button" id="pp-semua" class="pp-tombol" hidden>Kembali ke semua jabatan</button>
+        <div id="pp-saring" hidden>
+          <label for="pp-bukti">Kekuatan bukti</label>
+          <select id="pp-bukti"><option value="1">Semua bukti kuat</option><option value="2">Terlihat langsung saja</option><option value="0">Tampilkan juga yang lemah</option></select>
+          <label for="pp-hijau">Status hijau tujuan</label>
+          <select id="pp-hijau"><option value="">Semua status</option><option value="green">Hijau</option><option value="potential">Potensial hijau</option><option value="non_green">Non-hijau</option></select>
+          <label class="pp-centang"><input type="checkbox" id="pp-upah"> Median upah lebih tinggi</label>
+          <label class="pp-centang"><input type="checkbox" id="pp-sekolah"> Tidak butuh sekolah jauh lebih lama <small>Rata-rata lama sekolah tujuan paling banyak 2 tahun di atas asal</small></label>
+        </div>
+      </aside>
+      <section class="pp-tengah" id="pp-tengah" aria-live="polite"><p>Memuat data…</p></section>
+      <aside class="pp-kanan" id="pp-kanan" aria-label="Keterangan"></aside>
+    </div>
+  </main>
+</div>
+<div id="pp-tip" class="pp-tip" hidden></div>
+<script src="perpindahan.js?v=1"></script>
+</body></html>

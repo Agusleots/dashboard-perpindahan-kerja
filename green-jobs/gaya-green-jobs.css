@@ -1,0 +1,86 @@
+/* Tambahan gaya khusus halaman Green jobs (20 Okt 2026). Gaya dasarnya gaya-dashboard.css, salinan persis dari
+   dashboard penurunan tanah OWID, supaya halaman ini tampak sama dengan dashboard KOMITMEN lain. Di sini hanya:
+   warna data green jobs, dan beberapa bagian yang belum ada di dashboard penurunan tanah. */
+
+/* Warna data. Dashboard penurunan tanah memakai --merah dan --merah-muda untuk dua tingkat (tua = lebih kuat);
+   di sini dua tingkat yang sama memakai hijau-toska. Diperiksa dengan validator palet skill dataviz (20 Okt 2026):
+   lolos pemisahan buta warna dan penglihatan normal; warna muda di bawah kontras 3:1, jadi setiap batang diberi angka
+   dan tabelnya tersedia di halaman Tabel. */
+:root, :root[data-theme="dark"]{ --merah:#00806a; --merah-muda:#35b896; }
+
+/* pilihan tahun di atas batang (memakai tampilan tombol pilih-wilayah dashboard penurunan tanah) */
+.pilih-tahun{ margin:0 0 10px; }
+.pilih-tahun button{ padding:6px 12px; }
+
+/* baris kab/kota yang angkanya tidak boleh tampil (sampel < 30): nama redup, tanpa batang */
+.batang .nama-kab.redup{ color:var(--ink-3); cursor:default; }
+.batang .nama-kab.redup:hover{ text-decoration:none; }
+.batang .rel.kosong{ background:transparent; cursor:default; }
+.batang .angka.kosong{ color:var(--ink-3); font-style:italic; cursor:default; }
+.batang .pemisah{ grid-column:1 / -1; margin:8px 0 2px; padding-top:8px; border-top:1px solid var(--border);
+  font-size:0.74rem; color:var(--ink-3); }
+
+/* tiga status (pilih-batas): angka besar berupa persen */
+#ringBatas button b{ font-variant-numeric:tabular-nums; }
+
+/* kartu rincian kab/kota: label kecil di atas nama tidak berhuruf kapital (aturan skill gaya-dashboard-komitmen) */
+#ringKab .jenis{ text-transform:none; letter-spacing:0; font-size:0.78rem; }
+
+/* tooltip batang */
+.tip-batang{ position:fixed; z-index:50; pointer-events:none; max-width:260px; padding:8px 10px; background:var(--bg-panel);
+  border:1px solid var(--border-strong); color:var(--ink-1); font-size:0.8rem; line-height:1.4; }
+.tip-batang b{ display:block; }
+.tip-batang span{ color:var(--ink-2); }
+
+/* halaman Diagram dan Tentang data yang belum dirombak */
+.menyusul{ color:var(--ink-2); }
+
+/* foto sampul: di layar lebar bagian bawah foto (para pekerja) lebih penting; di ponsel ikut aturan gaya dasar */
+@media (min-width:901px){ #ringSampul{ background-position:center 40%; } }
+
+/* ---------------------------------------------------------------- halaman Diagram
+   Meniru halaman Diagram dashboard pembangkit (ukuran dan warna diambil dari gaya yang terhitung di situs/pembangkit/#diagram,
+   lebar 1.440). Dashboard penurunan tanah tidak punya halaman ini, jadi gayanya ditulis di sini. */
+.dg{ max-width:1180px; margin:0 auto; display:flex; flex-direction:column; gap:22px; }
+.dg-judul{ display:flex; align-items:center; gap:12px; margin:4px 0 6px; font:600 27.2px/34px var(--serif); letter-spacing:-0.01em; }
+.dg-pengantar{ max-width:84ch; margin:0; color:var(--ink-2); font-size:14.72px; line-height:1.6; }
+.dg-isi{ display:grid; grid-template-columns:270px minmax(0, 1fr); gap:20px; align-items:start; }
+.dg-kendali{ display:flex; flex-direction:column; gap:14px; padding:14px; background:var(--bg-panel); border:1px solid var(--border); border-radius:3px; }
+.dg-kendali .field label{ display:block; margin:0 0 6px; color:var(--ink-3); font:600 11.2px var(--sans); letter-spacing:0.06em; text-transform:uppercase; }
+.dg-kendali select, .dg-kendali input{ width:100%; padding:8px 10px; background:var(--bg-panel-2); border:1px solid var(--border-strong); border-radius:3px;
+  color:var(--ink-1); font:400 13.6px var(--sans); }
+.dg-kendali .seg button{ padding:7px 8px; }
+.dg-kendali .seg button.active{ background:var(--accent-wash); color:var(--ink-1); }
+.dg-catatan{ font-size:0.74rem; color:var(--ink-3); line-height:1.5; }
+.dg-gambar{ display:flex; flex-direction:column; gap:12px; min-width:0; }
+.grafik-judul{ margin:0; font:600 20px/26px var(--serif); }
+.grafik-judul .gk-tahun{ font-weight:400; color:var(--ink-2); }
+.grafik-subjudul{ margin:4px 0 8px; color:var(--ink-2); font-size:14.72px; line-height:1.5; }
+.dg-pola{ margin:0; padding:8px 12px; background:var(--bg-panel-2); border-left:3px solid #5ca2ce; font-size:14.72px; line-height:1.6; }
+.dg-pola b{ font-weight:600; }
+.dg-pola-kecil{ display:block; font-size:0.78rem; color:var(--ink-3); margin-top:4px; }
+.dg-kanvas{ position:relative; background:var(--bg-panel); border:1px solid var(--border); border-radius:3px; overflow:hidden; }
+.dg-kanvas svg{ display:block; width:100%; height:auto; }
+.dg-grid{ stroke:var(--border); stroke-width:1; }
+.dg-angka{ font:10.5px var(--sans); fill:var(--ink-3); }
+.dg-sumbu{ font:500 12px var(--sans); fill:var(--ink-2); }
+.dg-titik{ fill:var(--accent); fill-opacity:0.5; stroke:var(--bg-panel); stroke-width:0.6; cursor:pointer; }
+.dg-titik:hover{ fill-opacity:1; stroke:var(--ink-1); stroke-width:1.2; }
+.dg-titik.terpilih{ fill:var(--emas); fill-opacity:1; stroke:var(--ink-1); stroke-width:1.5; }
+.dg-nama{ font:10.5px var(--sans); fill:var(--ink-2); pointer-events:none; }
+.dg-nama.terpilih{ fill:var(--ink-1); font-weight:700; }
+.dg-tip{ position:absolute; z-index:2; pointer-events:none; padding:7px 10px; background:var(--bg-panel); border:1px solid var(--border-strong);
+  border-radius:3px; font-size:0.76rem; line-height:1.45; white-space:nowrap; }
+.grafik-kaki{ margin:10px 0 0; padding:8px 0 0; border-top:1px solid var(--border); }
+.grafik-kaki-teks p{ margin:0 0 3px; color:var(--ink-2); font-size:12.48px; line-height:1.5; }
+.grafik-kaki-teks b{ color:var(--ink-1); font-weight:600; }
+.dg-terpilih{ font-size:0.82rem; color:var(--ink-2); min-height:1.4em; }
+.dg-terpilih b{ color:var(--ink-1); }
+.dg-baca h3{ margin:0 0 8px; }
+.dg-baca ul{ margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; }
+.dg-baca li{ font-size:13.76px; line-height:1.6; color:var(--ink-2); }
+.dg-baca b{ color:var(--ink-1); font-weight:600; }
+#dgTabel tbody tr{ cursor:pointer; }
+#dgTabel tbody tr.terpilih td{ background:var(--accent-wash); }
+.tabel td.angka-sel, .tabel th.angka-sel{ text-align:right; font-variant-numeric:tabular-nums; }
+@media (max-width:900px){ .dg-isi{ grid-template-columns:1fr; } .dg-judul{ font-size:22px; line-height:1.3; } }

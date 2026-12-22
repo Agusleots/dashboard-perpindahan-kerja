@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard KOMITMEN - Green Jobs</title>
+<!-- Halaman Green jobs (dirombak 20 Okt 2026). Kerangka, kelas, dan gayanya sama dengan dashboard penurunan tanah OWID
+     (gaya-dashboard.css adalah salinannya; tambahan di gaya-green-jobs.css). Ringkasan nasional disusun ringkasan-nasional.js dari
+     data/diagram-provinsi/IDN.json; Analisis dimulai dari pasar tenaga kerja provinsi sebelum sektor.
+     Tab Peta, Jaringan jabatan, dan Matriks transisi ada di setara/ (dashboard SETARA Kanal 1).
+     Pertahankan dua tag meta robots dan referrer di atas. -->
+<script>
+  try{ var t = localStorage.getItem('tema-dashboard'); if(t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); }catch(_){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="gaya-dashboard.css">
+<link rel="stylesheet" href="gaya-green-jobs.css">
+<link rel="stylesheet" href="diagram-analisis.css?v=20261024-ringkasan-lama-1">
+<link rel="stylesheet" href="metodologi.css?v=20261026-metode-1">
+<!--GREEN-JOBS-EDITION--><script id="green-jobs-edition" type="application/json">{"id": "rapat-2022", "years": [2022], "defaultYear": 2022}</script><script src="edisi.js?v=20261026-tahun-tanpa-label-1"></script><link rel="stylesheet" href="edisi.css?v=20261026-tahun-tanpa-label-1"><!--/GREEN-JOBS-EDITION-->
+<style>.dash-menu{display:none!important}</style></head>
+<body>
+<div class="app">
+  <!-- Bilah jalur ke situs KOMITMEN, sama dengan yang dipasang perbarui_situs.py di dashboard lain -->
+  <aside id="setara-handover-nav" aria-label="Pengembang dashboard" style="padding:8px 18px;background:#00263d;color:white;font:14px/1.45 Lato,system-ui,sans-serif">Versi pengembangan oleh <b>Agus Leo</b>, dibangun di atas Dashboard SETARA karya Athillah. <a style="color:white" href="#tentang:d-kredit">Pembagian kerja</a></aside>
+
+  <header class="topbar">
+    <span class="pelat-logo pelat-atas" aria-label="Universitas Islam Internasional Indonesia dan KOMITMEN">
+      <a href="#ringkasan" title="Ke halaman depan dashboard"><img src="../gambar/logo-uiii.png" alt="Universitas Islam Internasional Indonesia, ke halaman depan dashboard"></a><a href="https://uiii.ac.id/uiii-launches-komitmen-initiative-to-build-climate-responsive-economic-policies/" target="_blank" rel="noopener" title="Tentang KOMITMEN, di tab baru"><img src="../gambar/logo-komitmen.png" alt="KOMITMEN, buka beritanya di tab baru"></a>
+    </span>
+    <!-- Tujuh tab, sama dengan pita di dashboard SETARA (setara/, dipasang setara-tambahan/tampilan-owid.js).
+         Peta, Jaringan jabatan, dan Matriks transisi ada di setara/; Peta langsung membuka Jawa Barat (#peta/32). -->
+    <nav class="tab-hal" id="tabHal" aria-label="Halaman">
+      <a href="#ringkasan" data-h="ringkasan">Ringkasan</a>
+      <a href="setara/#peta/32">Peta</a>
+      <a href="#diagram" data-h="diagram">Analisis</a>
+      <a href="#tabel" data-h="tabel">Tabel</a>
+      <a href="setara/#jaringan">Jaringan jabatan</a>
+      <a href="perpindahan.html">Perpindahan kerja</a>
+      <a href="setara/#matriks">Matriks upah</a>
+      <a href="#tentang" data-h="tentang">Tentang data</a>
+    </nav>
+    <details class="dash-menu" id="dashMenu">
+      <summary><svg class="ikon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z" fill="currentColor"/></svg><span>Dashboard lain</span><svg class="ikon ikon-kecil" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="dash-menu-isi" id="dashMenuIsi"></div>
+    </details>
+    <button type="button" class="tombol-tema" id="tombolTema" aria-label="Ganti tema terang atau gelap"></button>
+  </header>
+
+  <main>
+    <!-- ================================================= RINGKASAN -->
+    <section class="hal hal-baca" id="hal-ringkasan">
+      <div id="ringkasan-nasional">
+      <div class="sampul" id="ringSampul" style="background-image:url(sampul.jpg)">
+        <div class="sampul-isi">
+          <span class="pelat-logo" aria-label="Universitas Islam Internasional Indonesia dan KOMITMEN">
+            <a href="#ringkasan"><img src="../gambar/logo-uiii.png" alt="Universitas Islam Internasional Indonesia"></a><a href="https://uiii.ac.id/uiii-launches-komitmen-initiative-to-build-climate-responsive-economic-policies/" target="_blank" rel="noopener"><img src="../gambar/logo-komitmen.png" alt="KOMITMEN"></a>
+          </span>
+          <p class="cap-rancangan">Dashboard KOMITMEN UIII: Green Jobs Indonesia. Draf untuk dibahas tim; angka masih gambaran awal dan belum untuk dikutip.</p>
+          <h2 class="pesan" id="ringPesan">Pekerjaan hijau di Indonesia: skala, sebaran, dan kualitas pekerjaan</h2>
+          <p class="pengantar" id="ringPengantar"></p>
+          <div class="tombol-baris">
+            <a class="tombol-utama" href="#diagram">Analisis provinsi</a>
+            <a class="tombol-kedua" href="setara/#peta">Jelajahi peta Indonesia</a>
+          </div>
+        </div>
+        <p class="sampul-kredit">Pekerja di PLTP Sokoria, Ende, Nusa Tenggara Timur (2019). Foto: Selisik, CC BY-SA 4.0.</p>
+      </div>
+
+      <div class="kolom-baca">
+        <h3 data-ikon="penduduk" class="judul-pertama">Berapa pekerja Indonesia yang bekerja di pekerjaan hijau?</h3>
+        <p class="ket-gambar">Pilih tahun dan kelompok pekerjaan. Klasifikasi mengikuti tugas jabatan KBJI, bukan sertifikasi perusahaan. Persentase memakai seluruh pekerja Indonesia, termasuk tidak terklasifikasi.</p>
+        <div class="pilih-wilayah pilih-tahun" id="ringTahun" role="group" aria-label="Tahun ringkasan Indonesia"></div>
+        <div class="pilih-batas" id="ringBatas" role="group" aria-label="Status pekerjaan"></div>
+        <div class="kartu-pilih" id="ringBatasIsi" aria-live="polite"></div>
+        <p class="sumber">Sakernas Agustus 2022, BPS; diolah SETARA Kanal 1. Angka nasional langsung dari agregat Indonesia. <a href="#tentang">Tentang data ini</a></p>
+
+        <h3 data-ikon="lahan">Provinsi mana yang pangsa pekerjaan hijaunya paling besar?</h3>
+        <p class="ket-gambar">Pangsa terhadap seluruh pekerja di masing-masing provinsi, <span data-ring-year>2022</span>. Tekan provinsi untuk melihat jumlah pekerja, sampel, dan upahnya. Geografi mengikuti 34 provinsi harmonisasi 2022; Papua dan Papua Barat sebelum pemekaran.</p>
+        <div class="batang" id="ringBatang"></div>
+        <p class="sumber">Sakernas Agustus, BPS; diolah SETARA. Sampel kecil diberi label indikatif; nilai yang tidak tersedia bukan nol.</p>
+        <div class="kartu-pilih" id="ringKab" aria-live="polite"></div>
+
+        <h3 data-ikon="data">Di mana pangsa pekerjaan potensial hijau paling besar?</h3>
+        <p class="ket-gambar">Perbandingan provinsi pada <span data-ring-year>2022</span>. Potensial hijau berarti tugasnya berpotensi menjadi lebih hijau, bukan jumlah lowongan baru atau pekerjaan yang sudah hijau.</p>
+        <div class="batang" id="batangPotensi"></div>
+        <p class="sumber">Sakernas Agustus, BPS; diolah SETARA. Pembagi: seluruh pekerja di provinsi yang sama, termasuk tidak terklasifikasi.</p>
+
+        <h3 data-ikon="penduduk">Bagaimana upah berbeda menurut status pekerjaan?</h3>
+        <p class="ket-gambar">Median upah bulanan positif seluruh Indonesia, <span data-ring-year>2022</span>. Nilai nominal; perbedaan median belum disesuaikan untuk jabatan, jam kerja, atau pendidikan.</p>
+        <div class="batang" id="ringUpah"></div>
+        <p class="sumber">Sakernas Agustus, BPS; diolah SETARA. n upah berbeda dari n seluruh pekerja.</p>
+
+        <h3 data-ikon="data">Temuan utama Indonesia</h3>
+        <p class="ket-gambar">Empat temuan dari agregat nasional dan perbandingan provinsi. Telusuri rinciannya di laman Analisis.</p>
+        <div class="temuan" id="ringTemuan"></div>
+
+        <h3 data-ikon="catatan">Yang perlu diingat saat membaca angka ini</h3>
+        <ul class="peringatan">
+          <li><b>Total tertimbang berbeda dari jumlah responden.</b> Total dengan 1–29 observasi tetap ditampilkan bila tersedia, dengan tag sampel kecil dan n aktual. Proporsi/upah yang kosong pada sumber tidak direkonstruksi.</li>
+          <li><b>Klasifikasi mengikuti jabatan, bukan perusahaan.</b> Pekerjaan potensial hijau belum tentu sudah menggunakan proses produksi hijau.</li>
+          <li><b>Survei potong lintang.</b> Data 2022 tidak mengukur dampak kausal kebijakan. Perpindahan pekerja hanya dibahas di laman <a href="perpindahan.html">Perpindahan kerja</a>, dari pertanyaan tentang pekerjaan sebelumnya. Upah masih nominal.</li>
+          <li><b>Pembagi dinyatakan per grafik.</b> Pangsa nasional memakai seluruh pekerja Indonesia; pangsa provinsi memakai seluruh pekerja provinsi tersebut. Median nasional bukan rata-rata median provinsi.</li>
+        </ul>
+        <p><button class="tombol-kedua" type="button" id="ring-unduh">Unduh angka ringkasan (CSV)</button></p>
+        <details id="ringData"><summary>Angka, sampel, dan sumber ringkasan</summary><div class="gulung" id="ringTabelData"></div></details>
+      </div>
+      </div>
+
+      <section class="kaki-info" aria-label="Kutip, catatan perubahan, dan tentang KOMITMEN">
+        <div class="kaki-kolom">
+          <h3>Kutip dan unduh</h3>
+          <p class="kecil">Angka di dashboard ini masih rancangan. Bila dikutip, sebutkan tanggalnya.</p>
+          <p class="kutipan" id="teksKutipan">KOMITMEN UIII (2026). <i>Green Jobs Indonesia</i>, rancangan 24 Oktober 2026. Data Sakernas Agustus 2022 diolah SETARA Kanal 1. Universitas Islam Internasional Indonesia.</p>
+          <button type="button" class="tombol-kedua" id="salinKutipan">Salin kutipan</button>
+          <ul class="daftar-unduh">
+            <li><a href="#diagram">Analisis provinsi dan sektor</a><span>angka nasional dapat diunduh melalui tombol di ringkasan</span></li>
+            <li><a href="#tentang">Sumber data dan cara hitung</a><span>halaman Tentang data</span></li>
+          </ul>
+        </div>
+        <div class="kaki-kolom">
+          <h3>Catatan perubahan</h3>
+          <ol class="catatan-ubah">
+            <li><b>24 Okt 2026</b> Ringkasan mempertahankan desain awal dengan isi Indonesia; Analisis dimulai dari seluruh pasar tenaga kerja provinsi, lalu mengerucut ke sektor. </li>
+            <li><b>20 Okt 2026</b> Halaman disusun ulang mengikuti dashboard KOMITMEN lain; ringkasan awal memuat Jawa Barat. Peta, Jaringan jabatan, dan Matriks transisi dari dashboard SETARA Kanal 1.</li>
+            <li><b>19 Okt 2026</b> Data SETARA Kanal 1 untuk seluruh Indonesia masuk ke situs; angka dari sampel kurang dari 30 orang tidak ditampilkan.</li>
+            <li><b>13 Okt 2026</b> Paket data green jobs Jawa Barat diterima dari tim SETARA Kanal 1.</li>
+          </ol>
+        </div>
+        <div class="kaki-kolom">
+          <h3>Tentang KOMITMEN</h3>
+          <p>KOMITMEN (Kerangka Ekonomi untuk Indonesia Tanggap Iklim Menuju Emisi Nol Bersih) adalah program Universitas Islam Internasional Indonesia (UIII), dijalankan Fakultas Ekonomi dan Bisnis bersama Fakultas Ilmu Sosial dengan dukungan ViriyaENB.</p>
+          <p>Program ini meneliti kebijakan ekonomi dan fiskal yang tanggap iklim, termasuk kesiapan tenaga kerja menghadapi transisi energi.</p>
+          <p><a href="https://uiii.ac.id/uiii-launches-komitmen-initiative-to-build-climate-responsive-economic-policies/" target="_blank" rel="noopener">Berita peluncuran KOMITMEN di uiii.ac.id</a></p>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================================================= DIAGRAM
+         Analisis enam topik lintas provinsi; diagram sebar Jawa Barat dipertahankan sebagai tambahan. -->
+    <section class="hal hal-baca" id="hal-diagram" hidden>
+      <div id="analisis-labor"><p>Menyiapkan data analisis…</p></div>
+      <details id="la-legacy"><summary>Analisis tambahan: hubungan antarindikator (Jawa Barat)</summary>
+        <p>Grafik tambahan ini memiliki kontrol tersendiri untuk Jawa Barat, terpisah dari filter analisis di atas.</p>
+
+      <div class="dg">
+        <header>
+          <h2 class="dg-judul" data-ikon="data">Apakah kab/kota dengan lebih banyak fasilitas pelatihan Green juga punya lebih banyak green jobs?</h2>
+          <p class="dg-pengantar">Satu titik adalah satu kab/kota di Jawa Barat. Pilih dua angka, satu untuk sumbu datar dan satu untuk
+            sumbu tegak, lalu lihat apakah keduanya bergerak bersama.</p>
+        </header>
+        <div class="dg-isi">
+          <aside class="dg-kendali">
+            <div class="field">
+              <label>Tahun Sakernas</label>
+              <div class="seg" id="dgTahun"><button data-t="2022" class="active">2022</button></div>
+            </div>
+            <div class="field">
+              <label for="dgX">Sumbu datar</label>
+              <select id="dgX"></select>
+            </div>
+            <div class="field">
+              <label for="dgY">Sumbu tegak</label>
+              <select id="dgY"></select>
+            </div>
+            <div class="field">
+              <label for="dgCari">Cari kab/kota</label>
+              <input id="dgCari" type="text" list="dgDaftarKab" placeholder="mis. Karawang" autocomplete="off">
+              <datalist id="dgDaftarKab"></datalist>
+            </div>
+            <div class="dg-catatan">Kab/kota dengan sampel kurang dari 30 orang untuk angka yang dipilih tidak digambar.
+              Jumlah fasilitas adalah potret September 2026, dipakai untuk kedua tahun.</div>
+          </aside>
+          <div class="dg-gambar">
+            <div class="grafik-kepala"><h3 class="grafik-judul" id="dgJudul"></h3><p class="grafik-subjudul" id="dgSub"></p></div>
+            <p class="dg-pola" id="dgPola"></p>
+            <div class="dg-kanvas"><svg id="dgSvg" viewBox="0 0 760 500" role="img" aria-label="Diagram sebar per kab/kota"></svg><div class="dg-tip" id="dgTip" hidden></div></div>
+            <div class="grafik-kaki"><div class="grafik-kaki-teks">
+              <p><b>Sumber:</b> Sakernas Agustus 2022, BPS; diolah SETARA Kanal 1. Fasilitas pelatihan: Skillhub Kemnaker, SMK Kemendikdasmen, dan PDDikti, September 2026. <a href="#tentang">Tentang data ini</a></p>
+              <p>Pola dihitung dengan korelasi peringkat; ini hubungan, bukan sebab-akibat.</p>
+              <p>Grafik: KOMITMEN UIII, Universitas Islam Internasional Indonesia.</p>
+            </div></div>
+            <div class="dg-terpilih" id="dgTerpilih"></div>
+          </div>
+        </div>
+        <section class="dg-baca">
+          <h3 data-ikon="catatan">Cara membacanya</h3>
+          <ul>
+            <li><b>Ini hubungan, bukan sebab-akibat.</b> Kab/kota industri bisa punya banyak green jobs dan banyak fasilitas pelatihan
+              sekaligus karena ekonominya besar, bukan karena pelatihannya.</li>
+            <li><b>Kalimat pola</b> di atas diagram mengikuti korelasi peringkat dan dihitung ulang tiap kali sumbu atau tahunnya diganti.</li>
+            <li><b>Porsi green jobs hanya ada untuk sebagian kab/kota</b>, karena angka dari sampel kurang dari 30 orang tidak ditampilkan.
+              Dengan sedikit titik, satu kab/kota bisa mengubah polanya.</li>
+            <li><b>Yang bisa ditekan</b>: satu titik atau satu baris tabel untuk melihat angkanya.</li>
+          </ul>
+        </section>
+        <section>
+          <div class="tabel-aksi"><h3 style="margin:0">Angka di balik diagram</h3><button class="unduh" id="dgUnduh">Unduh (CSV)</button></div>
+          <div class="gulung"><table class="tabel" id="dgTabel"></table></div>
+        </section>
+      </div>
+
+      </details>
+    </section>
+
+    <!-- ================================================= TABEL (meniru halaman Tabel dashboard penurunan tanah) -->
+    <section class="hal hal-baca" id="hal-tabel" hidden>
+      <div class="kolom-lebar">
+        <div class="tabel-aksi">
+          <input type="search" id="cariTabel" placeholder="Cari nama&hellip;" aria-label="Cari nama kab/kota">
+          <button class="unduh" id="unduhCsv">Unduh CSV</button>
+          <span class="kecil" id="jumlahBaris"></span>
+        </div>
+        <p class="kecil">Klik judul kolom untuk mengurutkan. Angka dari sampel kurang dari 30 orang tidak ditampilkan (&ndash;);
+          angka bertanda * berasal dari sampel kecil, jadi bacalah dengan hati-hati. Upah belum dikoreksi inflasi.</p>
+        <div class="gulung"><table class="tabel" id="tabelUtama"></table></div>
+        <p class="sumber">Sumber: Sakernas Agustus 2022, BPS; diolah SETARA Kanal 1. Fasilitas pelatihan dari Skillhub Kemnaker,
+          SMK Kemendikdasmen, dan PDDikti, September 2026. <a href="#tentang">Tentang data ini</a></p>
+      </div>
+    </section>
+
+    <!-- ================================================= TENTANG DATA (meniru halaman Dokumentasi dashboard penurunan tanah) -->
+    <section class="hal hal-baca" id="hal-tentang" hidden>
+      <div class="kolom-baca dok dokumentasi-data">
+        <p class="metode-kicker">Sumber, definisi, dan metode</p>
+        <h2>Tentang data Green Jobs Indonesia</h2>
+        <p>Dashboard menggabungkan estimasi ketenagakerjaan Sakernas, klasifikasi pekerjaan berbasis tugas, jaringan kemiripan tugas KBJI, dan inventori pendidikan serta pelatihan. Masing-masing menjawab pertanyaan berbeda. Jumlah pekerja, kemiripan jabatan, dan keberadaan fasilitas tidak dapat saling menggantikan.</p>
+        <p class="metode-versi">Dokumentasi diperiksa terhadap data dan kode lokal pada 26 Oktober 2026. Dashboard masih merupakan rancangan analisis SETARA/KOMITMEN.</p>
+        <nav class="metode-daftar" aria-label="Isi Tentang data">
+          <a href="#tentang:d-sumber">Sumber dan cakupan</a><a href="#tentang:d-status">Status hijau</a><a href="#tentang:d-hitung">Rumus dan denominator</a><a href="#tentang:d-sampel">Sampel kecil</a><a href="#tentang:d-upah">Upah dan kualitas pekerjaan</a><a href="#tentang:d-analisis">Narasi provinsi</a><a href="#tentang:d-peta">Peta</a><a href="#tentang:d-fasilitas">Fasilitas</a><a href="#tentang:d-jaringan">Jaringan jabatan</a><a href="#tentang:d-perpindahan">Perpindahan kerja</a><a href="#tentang:d-matriks">Matriks upah</a><a href="#tentang:d-batas">Batas interpretasi</a><a href="#tentang:d-kutip">Jejak dan kutipan</a><a href="#tentang:d-kredit">Pembagian kerja</a>
+        </nav>
+        <p class="metode-aksi"><a class="tombol-utama" href="metode-jaringan.html">Baca metode Jaringan jabatan →</a></p>
+
+        <h3 id="d-sumber">1. Sumber dan cakupan setiap kanal</h3>
+        <div class="metode-tabel"><table class="tabel"><thead><tr><th>Sumber</th><th>Cakupan dan waktu</th><th>Penggunaan</th></tr></thead><tbody>
+          <tr><td>Sakernas Agustus, BPS; diolah SETARA Kanal 1</td><td>2022; Indonesia, 34 provinsi harmonisasi dan 514 kabupaten/kota</td><td>Jumlah pekerja tertimbang, komposisi, karakteristik pekerja dan median pendapatan pekerjaan</td></tr>
+          <tr><td>Crosswalk pekerjaan hijau yang digunakan SETARA</td><td>433 kode KBJI 4 digit; klasifikasi yang dirujuk tim sebagai klasifikasi Bappenas</td><td>Status hijau, potensial hijau dan non-hijau. Berkas kerja: <code>Greenjob_categori.dta</code></td></tr>
+          <tr><td>KBJI 2014, BPS; hasil ekstraksi dan pembersihan SETARA</td><td>425 jabatan dengan daftar tugas; 3.190 uraian tugas final</td><td>Jaringan kemiripan tugas. Cakupannya berbeda dari 433 kode pada crosswalk status hijau</td></tr>
+          <tr><td>Workbook Labor Analysis</td><td>2022, terutama TPT Jawa Barat dan Bandung Raya</td><td>KBJI rinci, gender, pendidikan, formalitas, kontrak, umur, jam kerja dan upah; grafik Excel/PNG menjadi acuan validasi</td></tr>
+          <tr><td>Dokumen kebijakan dan statistik resmi provinsi</td><td>Rujukan terkurasi untuk 34 provinsi; tahun dan tautan tercantum pada Analisis</td><td>Konteks pemilihan fokus sektor. Bukan pengukuran jumlah green jobs dari dokumen kebijakan</td></tr>
+          <tr><td>Skillhub Kemnaker</td><td>Mitra pelatihan Jawa Barat, snapshot 7 September 2026; sebagian katalog program dari Mei 2026</td><td>Lokasi dan bukti program mitra pelatihan</td></tr>
+          <tr><td>Kemendikdasmen dan PDDikti</td><td>SMK Jawa Barat, 3 September 2026; inventori universitas, institut dan politeknik negeri, 8 September 2026</td><td>Program keahlian/prodi dan lokasi institusi dalam inventori; bukan seluruh penyedia pendidikan Indonesia</td></tr>
+          <tr><td>BIG, September 2023</td><td>Batas stabil 514 kabupaten/kota, provinsi dan batas desa Jawa Barat</td><td>Geometri peta; penyederhanaan untuk tampilan web tidak mengubah angka survei</td></tr>
+        </tbody></table></div>
+        <p><b>Ringkasan</b> memakai agregat Indonesia langsung. <b>Analisis</b> dimulai dari pasar tenaga kerja provinsi, lalu masuk ke sektor fokus. <b>Peta</b> membaca agregat wilayah dan kombinasi filter yang tersedia. <b>Tabel lama</b> serta diagram sebar tambahan tetap khusus paket Jawa Barat. <b>Jaringan</b> adalah hubungan tugas nasional, tanpa bobot jumlah pekerja daerah. <b>Matriks upah</b> membandingkan median kelompok antarprovinsi.</p>
+        <p>Papua Barat Daya digabung kembali ke Papua Barat; Papua Selatan, Papua Tengah dan Papua Pegunungan ke Papua. Ini harmonisasi provinsi untuk perbandingan 2022; kabupaten/kota tetap terpisah. Angka berlabel “Papua” atau “Papua Barat” mengikuti wilayah induk sebelum pemekaran.</p>
+
+        <h3 id="d-status">2. Status hijau mengikuti jabatan, bukan perusahaan</h3>
+        <p>Status pekerja ditautkan melalui KBJI empat digit pekerjaan utama: <b>Hijau</b>, <b>Potensial hijau</b>, dan <b>Non-hijau</b>. Potensial hijau menunjukkan potensi penghijauan tugas dalam klasifikasi; bukan jaminan pekerjaan baru atau bukti bahwa tugas pekerja tertentu telah berubah. Status ini tidak membuktikan perusahaan, produk atau proses produksinya telah memperoleh sertifikasi hijau.</p>
+        <p>Dalam skrip klasifikasi SETARA, jabatan menjadi <b>Hijau</b> jika mempunyai sedikitnya satu tugas berlabel Green; menjadi <b>Potensial hijau</b> jika mempunyai sedikitnya satu tugas Green potential dan tidak mempunyai tugas Green; menjadi <b>Non-hijau</b> jika tidak memiliki keduanya. Ketiganya saling eksklusif. Label tugas berasal dari workbook <code>Green occupations_kategori.xlsx</code>, diagregasi menjadi <code>Greenjob_categori.dta</code>, lalu ditautkan ke pekerja melalui kode jabatan. Ini aturan klasifikasi sumber, bukan hasil pengelompokan warna atau peringkat cosine jaringan.</p>
+        <p>Kelompok <b>Tidak terklasifikasi</b> dalam olahan Sakernas ini terutama mencakup TNI/Polri. Mereka tetap masuk total pekerja. “Belum terdeteksi hijau” pada fasilitas merupakan status bukti program dan berbeda dari kategori pekerja non-hijau.</p>
+
+        <h3 id="d-hitung">3. Jumlah, persentase, dan pembaginya</h3>
+        <p>Jumlah pekerja adalah penjumlahan bobot survei pada kelompok yang dipilih. <code>n</code> atau <code>sample_n</code> menghitung responden tanpa bobot. Jumlah pekerja dapat jauh lebih besar daripada n. KBLI menunjukkan lapangan usaha, sedangkan KBJI menunjukkan jabatan; keduanya tidak saling menggantikan.</p>
+        <div class="metode-tabel"><table class="tabel"><thead><tr><th>Indikator</th><th>Pembilang</th><th>Denominator / pembagi</th></tr></thead><tbody>
+          <tr><td>Komposisi status pada Ringkasan dan Analisis</td><td>Bobot pekerja pada status tertentu</td><td>Seluruh pekerja dalam wilayah, tahun, sektor dan gender yang sama, termasuk tidak terklasifikasi</td></tr>
+          <tr><td>Komposisi tiga status pada olahan SETARA lama</td><td>Bobot pekerja hijau / potensial / non-hijau</td><td>Pekerja terklasifikasi pada kelompok aktif; TNI/Polri dikeluarkan. Tiga status berjumlah sekitar 100% jika seluruh komponennya tersedia; bila ada komponen yang disembunyikan, pangsa tidak dihitung</td></tr>
+          <tr><td>Pangsa sektor dalam wilayah</td><td>Pekerja sektor yang dipilih</td><td>Seluruh pekerja wilayah yang sama</td></tr>
+          <tr><td>Pangsa TPT dalam manufaktur</td><td>Pekerja KBLI 13 dan 14</td><td>Seluruh pekerja industri pengolahan KBLI 10–33</td></tr>
+          <tr><td>Pangsa satu KBJI dalam TPT</td><td>Pekerja TPT pada KBJI tertentu</td><td>Seluruh pekerja TPT pada wilayah dan tahun yang sama</td></tr>
+          <tr><td>Pendidikan, formalitas atau kontrak menurut gender/status</td><td>Bobot pekerja yang memenuhi kategori indikator</td><td>Populasi yang masuk cakupan indikator pada kombinasi wilayah, tahun, sektor, status dan gender yang sama</td></tr>
+        </tbody></table></div>
+        <p>Persentase profil mengikuti denominator sumber, bukan dinormalisasi agar kategori terbesar yang ditampilkan berjumlah 100%. Sebagian daftar KBJI/KBLI hanya memuat kategori teratas. Perubahan persentase disajikan dalam <b>poin persentase</b>; perubahan relatif dihitung terhadap nilai awal. Periksa unit pada masing-masing grafik.</p>
+        <p>Analisis memakai 17 kelompok sektor dan rincian KBLI dua digit yang tersedia. TPT berarti tekstil (13) dan pakaian jadi (14). Jumlah dua cabang yang tidak bertumpang tindih boleh dijumlahkan; median atau proporsi kedua cabang tidak dirata-ratakan untuk membentuk indikator TPT. Cakupan baru tidak dibuat seolah tersedia bila sumbernya tidak mendukung.</p>
+        <p>Analisis memakai kelompok industri pengolahan kanonis (sektor 03, KBLI 10–33). Label sektor luas pada paket lama mengikuti <code>worker_scope</code> sumber dan tidak selalu identik dengan rincian KBLI; kelompok industri luas lama mencakup pengolahan, listrik/gas, air/limbah dan konstruksi (sektor 03–06), sehingga tidak sama dengan industri pengolahan (03). Angka sumber lama tidak ditulis ulang oleh dokumentasi ini.</p>
+
+        <h3 id="d-sampel">4. Sampel kecil tetap terlihat dengan penanda</h3>
+        <p>Total pekerja dengan <b>1–29 observasi</b> tetap ditampilkan jika nilai tertimbang tersedia pada sumber, dengan tag <b>Sampel kecil (n&lt;30)</b>, n aktual dan keterangan indikatif. Nilai tersebut juga dapat ikut unduhan yang mendukungnya. Ini mengikuti keputusan tampilan terbaru; label sumber <code>suppressed</code> dapat tetap tersimpan untuk menjaga jejak pengolahan.</p>
+        <div class="metode-tabel"><table class="tabel"><thead><tr><th>n kelompok</th><th>Label operasional</th><th>Cara membaca</th></tr></thead><tbody><tr><td>≥100</td><td>Sampel kuat</td><td>Lebih banyak observasi, tetapi bukan jaminan bebas galat</td></tr><tr><td>50–99</td><td>Moderat</td><td>Gunakan dengan perhatian terhadap cakupan kelompok</td></tr><tr><td>30–49</td><td>Hati-hati</td><td>Subkelompok terbatas</td></tr><tr><td>1–29</td><td>Sampel kecil / indikatif</td><td>Total tertimbang dapat ditampilkan; proporsi dan upah yang disembunyikan sumber tidak dipulihkan</td></tr></tbody></table></div>
+        <p><b>n pekerja, n upah, dan n kategori profil berbeda.</b> n upah mengikuti cakupan sumber: agregat Kanal 1 (Peta, Ringkasan, Analisis umum dan Matriks) menghitung pendapatan tercatat termasuk nilai nol; tabel rinci TPT dari workbook memakai pendapatan positif. Jika n indikator rinci tidak tersedia, dashboard menyatakannya sebagai tidak tersedia dan tidak menggantinya dengan n seluruh kelompok. Tidak ada data atau nilai kosong bukan nol.</p>
+        <p>Label di atas adalah aturan operasional dashboard, bukan uji signifikansi statistik. Standard error, confidence interval dan coefficient of variation belum disediakan paket ini. Kategori “kuat” tidak menyatakan perbedaan dua angka signifikan secara statistik.</p>
+
+        <h3 id="d-upah">5. Upah dan kualitas pekerjaan</h3>
+        <p>“Upah” di dashboard adalah <b>median tertimbang pendapatan bersih pekerjaan sebulan</b> pada pengolahan sumber. Agregat Kanal 1 memasukkan nilai nol yang tercatat; tabel rinci TPT dari workbook menyaring pendapatan positif. Dengan bobot survei sebagai penimbang, median menunjukkan titik tengah distribusi tertimbang; bukan rata-rata aritmetika, upah minimum atau penawaran lowongan. Cakupan pendapatan kerja sumber dapat mencakup status pekerjaan selain buruh/karyawan.</p>
+        <p>Median nasional, provinsi dan kabupaten/kota diambil dari agregat masing-masing. Median tidak dijumlahkan atau dirata-ratakan untuk membentuk wilayah/sektor lain. Benchmark upah TPT antarprovinsi tidak disertakan dalam edisi ini. Matriks upah menggunakan median seluruh pekerja dan tiga status provinsi asal dari 2022.</p>
+        <p>Pendapatan 2022 dibentuk dari komponen uang dan barang. Agregat Kanal 1 memakai pendapatan tercatat termasuk nol; tabel rinci TPT memakai nilai positif. Pendapatan tetap nominal.</p>
+        <p>Upah 2022 masih <b>nominal</b>, belum disesuaikan inflasi atau biaya hidup. Selisih perempuan dan laki-laki bersifat deskriptif, belum mengendalikan pendidikan, jam kerja, jabatan, pengalaman atau komposisi pekerjaan. Perbedaan median tidak boleh langsung disebut diskriminasi atau imbal hasil kausal pekerjaan hijau.</p>
+        <p>Formalitas mengikuti pengolahan Sakernas: pada 2022 kategori status pekerjaan 3/4 menjadi formal dan 1/2/5/6/7 menjadi informal; Formal tidak sama dengan hijau atau mempunyai kontrak. Pada workbook profil TPT, kontrak tertulis berarti PKWT/PKWTT; denominator <code>total_group</code> atau <code>total_group_gender</code> mencakup kategori kontrak yang tersedia, termasuk kategori tidak diketahui/missing yang dicatat sumber. Karena itu angka tersebut tidak dibaca sebagai persentase hanya di antara pemilik kontrak.</p>
+        <p>Pendidikan mengelompokkan pendidikan terakhir menjadi maksimal SD, SMP, SMA/SMK dan perguruan tinggi. Pelatihan bersertifikat berarti pelatihan dengan sertifikat dalam setahun terakhir, dengan penyebut pekerja yang datanya valid. Indikator jam kerja berarti ≥35 jam seminggu berdasarkan jam aktual seluruh pekerjaan; tidak otomatis setara dengan indikator pekerja penuh BPS yang dapat memiliki perlakuan khusus untuk sementara tidak bekerja. Pendidikan dan sertifikat adalah proksi; keduanya belum mengukur keterampilan hijau aktual. Rincian kontrak, umur dan jam kerja dari workbook Jawa Barat tidak diekstrapolasi ke provinsi lain.</p>
+
+        <p>Kontrak 2024 dan perubahannya ditahan dari Analisis karena workbook masih berasal dari pengkodean lama. Kode sumber sudah dikoreksi; angka baru memerlukan pengolahan ulang dan validasi sebelum ditampilkan.</p>
+        <h3 id="d-analisis">6. Bagaimana narasi provinsi disusun?</h3>
+        <p>Analisis menampilkan kondisi seluruh pekerja terlebih dahulu: komposisi status, upah, gender, pendidikan dan formalitas. Cerita kemudian mengerucut ke sektor pilihan. Fokus awal berasal dari daftar rujukan resmi provinsi dan ketersediaan data; pengguna dapat mengganti sektor. Pemilihan otomatis mengikuti data 2022 dan ukuran sampel yang tersedia.</p>
+        <p>Rujukan kebijakan menunjukkan konteks atau prioritas yang tertulis, bukan bukti bahwa sektor tersebut paling hijau, pasti tumbuh atau paling membutuhkan pelatihan. Sebuah prioritas sempit, misalnya energi terbarukan, dapat hanya memiliki padanan statistik pada kelompok sektor yang lebih luas. Perbedaan lingkup tersebut dinyatakan pada cerita.</p>
+        <p>“Asisten temuan” menyusun kalimat dari aturan, angka dan rujukan terkurasi yang tersedia. Ini bukan percakapan dengan model AI eksternal, pencarian berita langsung, atau penilaian kausal. Temuan dan pertanyaan lapangan dipisahkan: dugaan tentang otomasi, relokasi, perubahan teknologi dan kebutuhan pelatihan harus diuji di perusahaan.</p>
+
+        <h3 id="d-peta">7. Membaca peta</h3>
+        <p>Peta menggunakan geometri batas stabil kabupaten/kota dan provinsi; garis desa Jawa Barat muncul pada tingkat perbesaran yang sesuai. Titik fasilitas digambar di atas warna wilayah. Titik menunjukkan lokasi inventori, bukan jumlah pekerja atau kapasitas pelatihan.</p>
+        <p>Untuk indikator level pada kanal Peta, warna memakai lima kelas sama lebar pada rentang persentil 10–90 bila tersedia sedikitnya sepuluh nilai. Dengan lebih sedikit nilai, rentang memakai minimum–maksimum; bila rentang persentil seragam, kode beralih ke rentang penuh. Nilai di luar rentang masuk warna ujung. Ini membantu keterbacaan warna, tanpa mengubah angka asli. Delta menggunakan warna dua arah; ikuti legenda aktif. Peta kecil pada Analisis mempunyai legenda tersendiri.</p>
+        <p>Arsir/peringatan menandai data tidak tersedia atau ketelitian rendah sesuai indikator. Total pekerja indikatif dapat tetap dibaca pada tooltip dan rincian meskipun wilayah diberi peringatan sampel kecil. Untuk membandingkan luas warna antarfilter/tahun, periksa lagi batas legenda karena rentangnya dapat berubah.</p>
+
+        <h3 id="d-fasilitas">8. Fasilitas pendidikan dan pelatihan</h3>
+        <p>Inventori peta memisahkan mitra pelatihan, SMK dan perguruan tinggi dalam cakupan sumber. Definisi konservatif memberi label teridentifikasi hijau bila sedikitnya satu program cocok langsung dengan KBJI hijau melalui crosswalk program yang digunakan SETARA. Label berlaku pada bukti keberadaan program, bukan seluruh kurikulum institusi.</p>
+        <p>“Belum teridentifikasi” termasuk kasus tanpa daftar program; artinya belum ditemukan bukti yang memenuhi aturan, bukan vonis non-hijau. Peta/deck yang menyaring nama program secara lebih luas dapat memberi jumlah berbeda. Inventori konservatif dan screening luas tidak digabung menjadi satu total.</p>
+        <p>Snapshot fasilitas 2026 tidak membuktikan ketersediaan fasilitas yang sama pada 2022. Jarak ke sentra pekerjaan belum mengukur akses transportasi, kapasitas peserta, mutu, hubungan penempatan dengan industri, atau hasil pelatihan. Data kontak telepon/email dikeluarkan dari aset situs.</p>
+
+        <h3 id="d-jaringan">9. Jaringan jabatan: kedekatan tugas</h3>
+        <p>Jaringan memakai 3.190 tugas dari 425 jabatan KBJI. Teks tugas yang dibersihkan diubah menjadi embedding, dibandingkan dengan cosine, lalu dipilih berdasarkan peringkat global Top 1%, 5%, 10% atau 15%. Dua jabatan berhubungan jika minimal satu pasangan tugas lolos skenario. Ini jaringan kemiripan semantik; bukan arus perpindahan pekerja yang teramati.</p>
+        <p>Jumlah pasangan tugas dan proporsi pasangan memakai rumus berbeda. Filter hierarki berbasis digit pertama KBJI dan status hijau tujuan mengubah kandidat serta ranking. Ringkasan seluruh jaringan dan ranking maksimal lima tujuan juga memiliki cakupan berbeda. Seluruh aturan, contoh hitung, status validasi, serta keterbatasannya dijelaskan pada <a href="metode-jaringan.html">laman metode Jaringan jabatan</a>.</p>
+
+        <h3 id="d-perpindahan">Perpindahan kerja: ke mana pekerja benar-benar pindah</h3>
+        <p>Laman ini memakai 22.692 responden Sakernas Agustus 2022 yang jabatannya berbeda dari pekerjaan sebelumnya. Kedekatan dua jabatan dihitung dari perpindahan itu, dibandingkan dengan perkiraan acak pada orang seprovinsi, sejenis kelamin, dan setingkat pendidikan, lalu ditambah aktivitas yang sama. Laman <a href="perpindahan.html">Perpindahan kerja</a> melengkapi Jaringan jabatan, yang memakai kemiripan teks tugas. Rumus, hasil uji, dan batasnya ada di <a href="metode-perpindahan.html">laman metode Perpindahan kerja</a>.</p>
+
+        <h3 id="d-matriks">10. Matriks upah: perbandingan median kelompok</h3>
+        <p>Pilih satu provinsi asal dan tahun. Provinsi asal dipecah menjadi <b>Hijau, Potensial hijau, dan Non-hijau</b>; 33 provinsi lain masing-masing memakai median pekerja dengan pendapatan tercatat, termasuk nol. Matriks berukuran <b>36 × 36 kelompok</b>, bukan 34 × 3 provinsi dan bukan seluruh kabupaten/kota. Tiga status provinsi asal ditempatkan lebih dahulu pada baris dan kolom.</p>
+        <p class="metode-rumus">Selisih rupiah = median tujuan − median asal<br>Selisih relatif (%) = (median tujuan ÷ median asal − 1) × 100</p>
+        <p>Warna menunjukkan arah perbedaan median; diagonal membandingkan kelompok dengan dirinya sendiri. Nilai hanya dibandingkan bila kedua median positif tersedia dan masing-masing n upah ≥30. n kecil untuk total pekerja tidak membuat median yang tidak tersedia menjadi dapat dibandingkan.</p>
+        <p>Pilihan status asal mengatur patokan tabel ranking. Pencarian dan penyaringan wilayah pembanding membatasi daftar di kanan, bukan populasi penghitungan median dan bukan seluruh sel matriks. Klik sel atau daftar untuk menyelaraskan sorotan; CSV menyertakan arah pasangan, median, n upah dan sumbernya.</p>
+        <p>Perbandingan status provinsi asal dengan total provinsi lain memiliki komposisi pekerja berbeda. Selisih bukan premi hijau yang sudah disesuaikan, insentif bersih setelah biaya hidup, peluang memperoleh upah tersebut, atau prediksi kesediaan pindah. Matriks tidak memakai skor jaringan untuk menyatakan perpindahan tersebut layak.</p>
+
+        <h3 id="d-batas">11. Batas interpretasi yang berlaku di semua kanal</h3>
+        <ul><li>Sakernas 2022 merupakan survei potong lintang. Edisi ini tidak mengukur perubahan antartahun. Perpindahan individu hanya dipakai pada laman Perpindahan kerja, dari ingatan responden tentang pekerjaan sebelumnya.</li><li>Perbedaan jumlah, pangsa atau upah tidak otomatis disebabkan kebijakan hijau, otomasi, teknologi atau transisi energi.</li><li>Jabatan hijau berbasis tugas tidak sama dengan perusahaan hijau. Kemiripan teks belum membuktikan penguasaan kompetensi, persyaratan lisensi atau kesiapan seseorang.</li><li>Lowongan, kebutuhan tenaga kerja perusahaan, target penempatan, biaya pelatihan dan hasil penempatan belum diukur. Inventori fasilitas tidak membuktikan kecukupan pasokan pelatihan.</li><li>n kecil, cakupan sumber yang tidak lengkap, harmonisasi wilayah, dan denominator berbeda membatasi perbandingan. Jangan membaca data kosong sebagai nol atau menyatakan perubahan signifikan tanpa ukuran galat.</li></ul>
+
+        <h3 id="d-setara">12. Jejak pengolahan dan dokumentasi</h3>
+        <p>Visual interaktif dibangun dari tabel agregat; grafik PNG dan workbook menjadi rujukan pengecekan. Angka menyimpan tahun, wilayah, kelompok dan sumber; rincian yang tersedia dapat diunduh melalui kanal terkait. Mikrodata per responden dan kredensial tidak disertakan.</p>
+        <p><a href="metode-jaringan.html#jejak">Jejak metode jaringan dan berkas pemeriksaan</a> memuat metadata, hash artefak dan skenario yang benar-benar dimuat situs. <a href="setara/#dokumentasi">Dokumentasi teknis SETARA</a> mempertahankan rincian inventori. Halaman ini menjelaskan cakupan integrasi terbaru; perbedaan denominator olahan lama dicatat di atas.</p>
+        <h3 id="d-kutip">Cara mengutip rancangan</h3>
+        <p class="kutipan">KOMITMEN UIII / SETARA (2026). <i>Green Jobs Indonesia</i>, data tahun 2022, dokumentasi 26 Oktober 2026. Sakernas Agustus 2022, BPS, diolah SETARA; jaringan tugas berdasarkan KBJI 2014. Cantumkan kanal, tahun data, wilayah, sektor, status, gender, denominator dan tanggal akses pada kutipan visual.</p>
+        <p class="kutipan">Untuk laman Perpindahan kerja: Agus Leo (2026). <i>Perpindahan kerja antarjabatan di Indonesia</i>, versi Desember 2026. Sakernas Agustus 2022, BPS, diolah penulis; tugas jabatan dari KBJI 2014.</p>
+        <h3 id="d-kredit">Pembagian kerja</h3>
+        <ul><li><b>Agus Leo:</b> metode, pengujian, data, dan laman Perpindahan kerja beserta laman metodenya, serta penyusunan versi ini.</li><li><b>Athillah, tim SETARA Kanal 1, KOMITMEN UIII:</b> dashboard asalnya, yaitu Ringkasan, Peta, Analisis, Tabel, Jaringan jabatan, dan Matriks upah, beserta datanya. Angka di laman itu tidak diubah.</li><li>Versi ini belum menjadi publikasi resmi KOMITMEN atau UIII.</li></ul>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="ikon.js"></script>
+<script src="istilah.js"></script>
+<script src="halaman.js?v=20261026-edisi-2022-1"></script>
+<script src="diagram-temuan.js?v=20261026-edisi-2022-1"></script>
+<script src="diagram-grafik.js?v=20261024-ringkasan-lama-1"></script>
+<script src="diagram-cerita.js?v=20261026-edisi-2022-1"></script>
+<script src="diagram-analisis.js?v=20261026-edisi-2022-1"></script>
+<script src="ringkasan-nasional.js?v=20261026-edisi-2022-1"></script>
+<script src="../umum.js"></script>
+</body>
+</html>

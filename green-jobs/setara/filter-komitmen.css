@@ -1,0 +1,64 @@
+/* Panel filter bersama. Ukuran, warna, dan ritme mengikuti kanal Peta. */
+.komitmen-filter-panel{
+  padding:0!important;border:0!important;border-right:1px solid #d5dde3!important;border-radius:0!important;background:#fff!important;
+  min-width:0;min-height:0;overflow-x:hidden;scrollbar-width:thin;scroll-padding-top:48px;
+  font:400 13.44px/1.5 Lato,"Helvetica Neue",Arial,sans-serif;color:#003a5d;
+}
+.komitmen-filter-panel .kelompok-k{margin:0!important;padding:0!important;border:0!important;border-bottom:1px solid #d5dde3!important;border-radius:0!important;background:transparent!important;scroll-margin-top:48px;}
+.komitmen-filter-panel .kelompok-k>summary{
+  display:block!important;list-style:none!important;margin:0!important;padding:10px 16px!important;cursor:pointer;
+  color:#003a5d!important;font:700 11.84px/17.36px Lato,"Helvetica Neue",Arial,sans-serif!important;
+  text-transform:uppercase!important;letter-spacing:.06em!important;
+}
+.komitmen-filter-panel .kelompok-k>summary::-webkit-details-marker{display:none;}
+.komitmen-filter-panel .kelompok-k>summary::before{content:"\25BE"!important;display:inline-block!important;width:12px!important;transform:none!important;color:#003a5d!important;font-size:11.84px!important;}
+.komitmen-filter-panel .kelompok-k:not([open])>summary::before{content:"\25B8"!important;}
+.komitmen-filter-panel .kelompok-k>.isi{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0;padding:0 16px 14px!important;}
+.komitmen-filter-panel :is(label,.control-label,.map-scenario-control>span,.display-limit-control>span){
+  color:#003a5d!important;font:600 11.2px/1.4 Lato,"Helvetica Neue",Arial,sans-serif!important;
+  text-transform:uppercase!important;letter-spacing:.06em!important;
+}
+.komitmen-filter-panel :is(input:not([type=checkbox]):not([type=radio]),select){
+  width:100%;min-width:0;min-height:34px!important;padding:7px 10px!important;
+  border:1px solid #b9c6d0!important;border-radius:3px!important;background:#f3f6f8!important;color:#003a5d!important;
+  font:400 13.6px/normal Lato,"Helvetica Neue",Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important;
+}
+.komitmen-filter-panel :is(select,input):disabled{opacity:.65;}
+.komitmen-filter-panel :is(.jaringan-help,.filter-method-note,.mu-sidebar-note){margin:5px 0 0!important;color:#51677a!important;font:400 12.48px/1.45 Lato,"Helvetica Neue",Arial,sans-serif!important;}
+.komitmen-filter-panel .komitmen-filter-heading{position:static!important;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:0!important;padding:9px 16px!important;background:#fff!important;border:0!important;border-bottom:1px solid #d5dde3!important;}
+.komitmen-filter-panel .komitmen-filter-heading>h2{margin:0!important;font:700 11.84px/17.36px Lato,"Helvetica Neue",Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.06em;}
+.komitmen-filter-panel .komitmen-filter-heading button,.komitmen-filter-panel .jaringan-reset{padding:6px 9px!important;min-height:32px;border:1px solid #b9c6d0;border-radius:3px;background:#fff;color:#51677a;font:600 12.48px/1.3 Lato,"Helvetica Neue",Arial,sans-serif!important;}
+.komitmen-filter-panel .jaringan-reset{margin-top:0;}
+.komitmen-filter-panel .segmented{display:flex;gap:0!important;width:100%;padding:0;border:1px solid #b9c6d0!important;border-radius:3px!important;overflow:hidden;}
+.komitmen-filter-panel .segmented button,.komitmen-filter-panel .branch-view-button{
+  min-width:0;min-height:32px;padding:7px 5px!important;border-radius:0!important;background:#f3f6f8;color:#51677a;
+  font:600 12.48px/1.25 Lato,"Helvetica Neue",Arial,sans-serif!important;
+}
+.komitmen-filter-panel .segmented button.active,.komitmen-filter-panel .branch-view-button.active{background:#dcebf5!important;color:#003a5d!important;}
+.komitmen-filter-panel :is(.jaringan-guide-highlight,.mu-tour-focus){outline-offset:-3px;}
+/* Jaringan: kelompok yang sama dengan Peta, tanpa nomor/ikon dekoratif tambahan. */
+body.jaringan-dashboard{--jaringan-left-width:272px;}
+.jaringan-settings.komitmen-filter-panel :is(.search-control,.metric-control,.display-limit-control,.candidate-filter-grid){gap:6px;}
+.jaringan-settings.komitmen-filter-panel .jaringan-reading :is(.visual-legend,.tier-legend,.density-notice){padding:0;}
+.jaringan-settings.komitmen-filter-panel .fixed-transition-rule{padding:9px 10px;border-radius:3px;background:#f3f6f8;}
+.jaringan-settings.komitmen-filter-panel .fixed-transition-rule :is(span,small){font-size:12.48px;}
+/* Matriks: pilihan status menjadi baris pilihan ringkas, mengikuti pilihan di Peta. */
+.mu-sidebar.komitmen-filter-panel .mu-controls{display:block;}
+.mu-sidebar.komitmen-filter-panel .mu-control-field{display:grid;gap:5px;}
+.mu-sidebar.komitmen-filter-panel label{margin:0;}
+.mu-sidebar.komitmen-filter-panel .mu-origin-cards{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:4px;}
+.mu-sidebar.komitmen-filter-panel .mu-origin-card{display:grid;grid-template-columns:15px minmax(0,1fr);gap:3px 8px;align-items:center;padding:8px 7px;border:1px solid transparent;background:#fff;text-align:left;}
+.mu-sidebar.komitmen-filter-panel .mu-origin-card[aria-pressed=true]{border-color:#b9c6d0;background:#dcebf5;}
+.komitmen-filter-radio{grid-column:1;grid-row:1;display:inline-block;width:14px;height:14px;border:1.5px solid #5e7183;border-radius:50%;position:relative;}
+[aria-pressed=true]>.komitmen-filter-radio{border-color:#003a5d;}
+[aria-pressed=true]>.komitmen-filter-radio::after{content:"";position:absolute;inset:2px;border-radius:50%;background:#003a5d;}
+.mu-sidebar.komitmen-filter-panel .mu-origin-label{grid-column:2;grid-row:1;font-size:13.6px;font-weight:600;}
+.mu-sidebar.komitmen-filter-panel .mu-origin-card strong{grid-column:2;font-size:16px;line-height:1.3;}
+.mu-sidebar.komitmen-filter-panel .mu-origin-card small{grid-column:2;font-size:11.5px;line-height:1.4;}
+.mu-sidebar.komitmen-filter-panel>.mu-sidebar-note{padding:0 16px 14px;margin-top:10px!important;}
+#feasibility.matriks-upah .mu-workspace{grid-template-columns:272px minmax(0,1fr) clamp(340px,25vw,410px);}
+@media(max-width:1350px) and (min-width:1181px){#feasibility.matriks-upah .mu-workspace{grid-template-columns:272px minmax(0,1fr) 340px;}}
+@media(max-width:1180px) and (min-width:761px){#feasibility.matriks-upah .mu-workspace{grid-template-columns:260px minmax(0,1fr);}}
+@media(max-width:1100px) and (min-width:641px){.jaringan-dashboard main.jaringan-layout{grid-template-columns:260px minmax(0,1fr);}}
+@media(max-width:640px){.jaringan-settings.komitmen-filter-panel{order:0;border-right:0!important;border-bottom:1px solid #d5dde3!important;}}
+@media print{.komitmen-filter-panel{display:none!important;}}

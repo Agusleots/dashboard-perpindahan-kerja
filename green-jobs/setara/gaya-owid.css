@@ -1,0 +1,732 @@
+/* Lapisan gaya KOMITMEN (Our World in Data) di atas gaya dashboard SETARA buatan Tila (19 Okt 2026).
+   Dipasang green-jobs/siapkan_setara.py sesudah <style> Tila, jadi aturan di sini menang. Gaya Tila sendiri
+   tidak diubah; kalau Tila mengirim versi baru, lapisan ini dipasang ulang.
+   Rujukan: skill gaya-dashboard-komitmen (palet logo KOMITMEN, latar putih, Playfair Display + Lato,
+   tanpa bayangan, sudut 3 px, kapital hanya untuk kelompok filter). */
+
+:root{
+  --navy:#003a5d; --navy-2:#00507f; --teal:#42a29a; --teal-soft:#dcebf5;
+  --gold:#cc9e42; --cream:#ffffff; --paper:#ffffff; --ink:#003a5d; --muted:#51677a;
+  --line:rgba(0,58,93,0.14); --danger:#a34a3a; --shadow:none;
+  --serif:"Playfair Display", Georgia, serif;
+  --sans:Lato, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --pucat:#f3f6f8;
+}
+body{ background:#ffffff; color:var(--ink); font-family:var(--sans); }
+button, select, input{ font-family:var(--sans); }
+h1, h2, h3{ font-family:var(--serif); font-weight:600; letter-spacing:0; }
+*, *::before, *::after{ box-shadow:none !important; }
+
+/* ---- pita navigasi ala OWID, 52 px, sama dengan dashboard pembangkit dan halaman Green jobs ---- */
+.topbar-komitmen{
+  position:sticky; top:0; z-index:1100;
+  display:flex; align-items:center; gap:22px; min-height:52px; padding:0 max(20px, calc((100% - 1280px) / 2));
+  background:#003a5d; border-bottom:3px solid #5ca2ce; color:#ffffff;
+}
+.topbar-komitmen .pelat-logo{ display:inline-flex; align-items:center; gap:8px; padding:4px 8px; background:#ffffff; flex:none; }
+.topbar-komitmen .pelat-logo img{ display:block; height:20px; width:auto; }
+.topbar-komitmen .pelat-logo img + img{ height:25px; padding-left:8px; border-left:1px solid rgba(23,22,15,0.18); }
+.topbar-komitmen .tabs{ position:static; display:flex; gap:20px; padding:0; background:transparent; border:0; }
+.topbar-komitmen .tab{ padding:16px 0 13px; margin-bottom:-3px; border:0; border-bottom:3px solid transparent; background:transparent;
+                       color:#dbe5f0; font-size:14px; font-weight:400; }
+.topbar-komitmen .tab:hover{ color:#ffffff; }
+.topbar-komitmen .tab.active{ color:#ffffff; font-weight:700; border-bottom-color:#ffffff; }
+.topbar-komitmen .tab span{ display:none; }
+.topbar-komitmen .tab-luar{ padding:16px 0 13px; margin-bottom:-3px; border-bottom:3px solid transparent; color:#dbe5f0;
+                           font-size:14px; text-decoration:none; white-space:nowrap; }
+.topbar-komitmen .tab-luar:hover{ color:#ffffff; }
+.topbar-komitmen .tab-pisah{ display:block !important; align-self:center; width:1px; height:18px; background:rgba(255,255,255,0.35); flex:none; }
+.tab[data-tab="survey"]{ display:none !important; }      /* Respons pekerja: belum ada isinya (keputusan K3) */
+.dash-menu-k{ position:relative; margin-left:auto; flex:none; }
+.dash-menu-k summary{ list-style:none; display:flex; align-items:center; gap:7px; height:32px; padding:0 10px; color:#dbe5f0; font-size:14px; cursor:pointer; }
+.dash-menu-k summary::-webkit-details-marker{ display:none; }
+.dash-menu-k summary:hover, .dash-menu-k[open] summary{ color:#ffffff; background:rgba(255,255,255,0.10); }
+.dash-menu-k summary svg{ width:12px; height:12px; }
+.dash-menu-k[open] summary svg{ transform:rotate(180deg); }
+.dash-menu-k-isi{ position:absolute; right:0; top:calc(100% + 12px); width:300px; padding:4px 0; background:#ffffff; border:1px solid rgba(0,58,93,0.28); }
+.dash-menu-k-isi a, .dash-menu-k-isi div{ display:block; padding:10px 14px; color:#003a5d; text-decoration:none; border-top:1px solid rgba(0,58,93,0.14); }
+.dash-menu-k-isi > :first-child{ border-top:none; }
+.dash-menu-k-isi b{ display:block; font-size:14px; }
+.dash-menu-k-isi span{ font-size:12.5px; color:#51677a; }
+.dash-menu-k-isi a:hover{ background:#dcebf5; }
+.dash-menu-k-isi .ini{ background:var(--pucat); }
+
+/* ---- judul halaman: latar putih, judul Playfair biru tua, tanpa label kapital ---- */
+.app-header{ background:#ffffff; color:var(--ink); padding:28px max(20px, calc((100% - 1280px) / 2)) 22px; border-bottom:1px solid var(--line); align-items:flex-end; }
+.app-header .eyebrow{ display:none; }
+.app-header h1{ font-family:var(--serif); font-size:36px; line-height:1.2; color:var(--ink); margin:0 0 8px; }
+.subtitle{ color:var(--muted); font-size:16px; max-width:760px; }
+.app-header .tim{ margin:10px 0 0; color:var(--muted); font-size:13px; }
+.header-meta{ border-left:3px solid var(--gold); }
+.header-meta span, .header-meta b{ color:var(--ink); }
+.header-meta small{ color:var(--muted); }
+
+/* ---- label kelompok: huruf kalimat, tanpa jarak huruf lebar ---- */
+.eyebrow, .filter-group legend, .comparison-kicker, .diagnostic-heading span, .cockpit-detail-kicker,
+.cockpit-resize-y small, .facility-layer-menu>strong, .evidence-chip, .map-place-label.province,
+.province-wage-matrix thead th:not(.matrix-corner){
+  letter-spacing:0 !important; text-transform:none !important;
+}
+.eyebrow{ font-size:13px; font-weight:700; color:var(--muted); }
+.map-place-label.province{ font-weight:700; }
+
+/* ---- kartu dan panel: garis tipis, sudut tegak, tanpa bayangan ---- */
+.filter-panel, .panel, article, .tab-panel section{ border-radius:0 !important; }
+.tab .tab span, .control-step, .filter-group legend span{ background:#dcebf5; color:#003a5d; }
+.cockpit-resize-handle span{ border-radius:0; }
+
+/* ---- latar catatan: abu-biru pucat dengan garis emas, bukan krem ---- */
+.map-denominator-note, .method-note, .cockpit-detail-note, .funnel-row.step-4, .local-reading.moderate,
+.policy-message.reskill, .feasibility-note, .feasibility-control-explainer{ background:var(--pucat) !important; }
+.local-reading.limited{ background:var(--pucat) !important; }
+.diagnostic-row.low-sample{ background:var(--pucat) !important; }
+.training-wordcloud{ background:var(--pucat) !important; }
+.reliability-chip.caution, .reliability-chip.suppressed, .cockpit-context-badge.caution, .cockpit-context-badge.suppressed,
+.evidence-chip.fallback{ background:#ffffff !important; border:1px solid #cc9e42 !important; color:#7a5a14 !important; }
+
+/* ---- peta: legenda "tanpa data" memakai arsir yang sama dengan peta ---- */
+.suppressed-key::before{ background:#f3f6f8 repeating-linear-gradient(45deg, #b9c3cc 0 1.2px, transparent 1.2px 4.2px) !important; }
+.leaflet-container{ background:#ffffff; font-family:var(--sans); }
+.leaflet-tooltip{ border-radius:0; border:1px solid rgba(0,58,93,0.28); color:#003a5d; }
+.leaflet-bar a{ border-radius:0 !important; }
+
+/* Warna jenis fasilitas sama dengan facilityPointStyle, dibedakan dari warna wilayah. */
+.facility-dot.training, .facility-marker.training, .facility-legend-dot.training{ --warna-fasilitas:#cf187c; background:var(--warna-fasilitas) !important; }
+.facility-dot.smk, .facility-marker.smk, .facility-legend-dot.smk{ --warna-fasilitas:#ef6500; background:var(--warna-fasilitas) !important; }
+.facility-dot.higher_ed, .facility-marker.higher_ed, .facility-legend-dot.higher_ed{ --warna-fasilitas:#7135ce; background:var(--warna-fasilitas) !important; }
+.facility-dot.government, .facility-marker.government, .facility-legend-dot.government{ background:#00507f !important; }
+.matrix-legend .negative{ background:#a34a3a !important; }
+
+@media (max-width:1100px){ .topbar-komitmen .tabs{ gap:16px; } }
+/* tujuh tab (Green jobs + SETARA): di layar laptop kecil jaraknya dirapatkan */
+@media (max-width:1320px) and (min-width:901px){
+  .topbar-komitmen{ gap:14px; } .topbar-komitmen .tabs{ gap:13px; }
+  .topbar-komitmen .tab, .topbar-komitmen .tab-luar{ font-size:13px; }
+  .dash-menu-k summary span{ display:none; }
+}
+@media (max-width:900px){
+  .topbar-komitmen{ flex-wrap:wrap; gap:0 8px; padding:8px 16px 0; }
+  .topbar-komitmen .pelat-logo{ padding:3px 6px; }
+  .dash-menu-k summary span{ display:none; }
+  .topbar-komitmen .tabs{ order:2; flex:1 1 100%; overflow-x:auto; scrollbar-width:none; margin-top:4px; }
+  .topbar-komitmen .tab, .topbar-komitmen .tab-luar{ flex:none; padding:10px 0 8px; font-size:13px; }
+  .app-header{ padding:20px 16px 18px; }
+  .app-header h1{ font-size:26px; }
+}
+
+/* ---- C1 (20 Okt 2026): tanpa pita judul, seperti halaman Peta dashboard pembangkit. Peta langsung di bawah pita
+   navigasi; nama dashboard ada di sampul Ringkasan halaman Green jobs.
+   Layar lebar: Tila memadatkan semuanya ke satu layar (tinggi panel = 100vh − 110 px untuk kepala lamanya).
+   Kepala kita: bilah jalur 28 px + pita 52 px + garis 3 px = 83 px. ---- */
+.app-header{ display:none !important; }
+@media (min-width:1101px) and (min-height:700px){
+  #workers.active, #feasibility.active, #documentation.active, .facility-tab.active{ height:calc(100vh - 83px); }
+}
+
+.topbar-komitmen .tab[hidden]{ display:none !important; }
+
+/* ==== Halaman Peta disamakan dengan dashboard pembangkit (tahap C, 20 Okt 2026; kodenya peta-owid.js) ==== */
+/* ---- C2. panel kiri rata tepi, kelompok dipisah garis tipis, huruf minimal 12 px ---- */
+#workers .cockpit-filter-panel{ position:relative; border:0 !important; border-right:1px solid var(--line) !important;
+  background:#ffffff; margin:0 !important; padding:0 14px 12px 0 !important; }
+#workers .cockpit-filter-panel .filter-heading{ background:#ffffff !important; backdrop-filter:none !important; padding:12px 0 10px !important; margin:0 !important; }
+#workers .cockpit-filter-panel .filter-heading .eyebrow{ display:none; }
+#workers .cockpit-filter-panel .filter-heading h2{ font:700 15px/1.3 var(--sans) !important; color:var(--ink); margin:0 !important; }
+#workers .cockpit-filter-panel .filter-intro{ font-size:12px !important; color:var(--muted); }
+#workers .cockpit-filter-panel .reset-filters{ font-size:12px !important; padding:5px 9px !important; background:#ffffff; border:1px solid var(--line); color:var(--ink); }
+#workers .cockpit-filter-panel .filter-workspace{ gap:0 !important; margin-top:4px !important; }
+#workers .cockpit-filter-panel .filter-group{ border:0 !important; border-top:1px solid var(--line) !important; background:transparent !important;
+  padding:12px 0 14px !important; margin:0 !important; }
+#workers .cockpit-filter-panel .filter-group legend{ font:700 13px/1.3 var(--sans) !important; color:var(--ink); padding:0 0 8px !important; }
+#workers .cockpit-filter-panel .filter-group legend span{ display:none !important; }
+#workers .cockpit-filter-panel label, #workers .cockpit-filter-panel .facility-layer-control{ font-size:12px !important; color:var(--muted); gap:4px !important; }
+#workers .cockpit-filter-panel select, #workers .cockpit-filter-panel .facility-layer-button{ font-size:13px !important; min-height:32px !important;
+  color:var(--ink); border:1px solid rgba(0,58,93,0.28); border-radius:0; background-color:#ffffff; }
+#workers .cockpit-filter-panel .filter-summary-line{ background:var(--pucat) !important; border-top:1px solid var(--line) !important; margin:12px 0 0 !important; }
+#workers .cockpit-filter-panel .filter-summary-line h2{ font:700 13px/1.35 var(--sans) !important; }
+
+/* pilihan pendek sebagai tombol bersebelahan; daftar pilihan aslinya tetap ada tetapi tersembunyi */
+.select-tersembunyi{ position:absolute !important; width:1px !important; height:1px !important; opacity:0 !important; pointer-events:none !important; }
+.pilih-tombol{ display:flex; border:1px solid rgba(0,58,93,0.28); }
+.pilih-tombol button{ flex:1 1 0; min-height:32px; padding:4px 6px; border:0; border-left:1px solid rgba(0,58,93,0.28); background:#ffffff;
+  color:var(--ink); font:400 13px/1.2 var(--sans); cursor:pointer; }
+.pilih-tombol button:first-child{ border-left:0; }
+.pilih-tombol button:hover{ background:var(--pucat); }
+.pilih-tombol button.aktif{ background:#dcebf5; font-weight:700; }
+.pilih-tombol button:disabled{ color:#9aa8b4; cursor:default; }
+
+/* panel kanan rata tepi dengan garis tipis */
+#workers .cockpit-sidebar{ position:relative; border:0 !important; border-left:1px solid var(--line) !important; background:#ffffff; }
+
+/* tombol Sembunyikan / Pengaturan / Rincian */
+.tombol-sembunyi{ position:absolute; z-index:15; top:10px; padding:4px 9px; border:1px solid var(--line); background:#ffffff;
+  color:var(--ink); font:400 12px/1.3 var(--sans); cursor:pointer; }
+.tombol-sembunyi:hover{ background:var(--pucat); }
+.tombol-sembunyi.di-kiri{ position:static; margin-right:6px; }
+.tombol-sembunyi.di-kanan{ right:0; top:4px; z-index:20; }
+#workers .cockpit-sidebar{ padding-top:34px !important; }
+.tombol-sembunyi.buka-kiri{ left:8px; top:auto; bottom:44px; z-index:900; display:none; }
+.tombol-sembunyi.buka-kanan{ right:8px; top:auto; bottom:44px; z-index:900; display:none; }
+.worker-cockpit.kiri-tutup .tombol-sembunyi.buka-kiri, .worker-cockpit.kanan-tutup .tombol-sembunyi.buka-kanan{ display:block; }
+.worker-cockpit.kiri-tutup > .cockpit-filter-panel, .worker-cockpit.kanan-tutup > .cockpit-sidebar,
+.worker-cockpit.kanan-tutup > .cockpit-resize-handle{ display:none !important; }
+@media (min-width:1101px) and (min-height:700px){
+  .worker-cockpit.kiri-tutup{ grid-template-columns:minmax(430px, 1fr) 9px minmax(310px, 360px) !important; }
+  .worker-cockpit.kanan-tutup{ grid-template-columns:minmax(246px, 280px) minmax(430px, 1fr) !important; }
+  .worker-cockpit.kiri-tutup.kanan-tutup{ grid-template-columns:1fr !important; }
+}
+
+/* ---- C3. anatomi grafik OWID untuk peta: judul + tahun abu-abu, subjudul satuan, kaki sumber ---- */
+#workers .cockpit-map-panel .panel-heading .eyebrow{ display:none; }
+#workers .cockpit-map-panel{ border:0 !important; border-top:0 !important; }
+#map-title{ font:700 17px/1.3 var(--sans) !important; color:var(--ink); margin:0 !important; }
+#map-title .tahun{ color:#5e7183; font-weight:400; }
+.peta-subjudul{ margin:3px 0 0; color:var(--muted); font-size:13px; }
+.peta-sumber{ margin:6px 0 0; color:#5e7183; font-size:12px; line-height:1.4; }
+.peta-sumber a{ color:var(--ink); }
+#workers .boundary-source, #workers .leaflet-control-attribution{ display:none !important; }
+
+/* ---- C4. legenda kotak bertingkat di bawah peta (menggantikan batang gradasi dan angka ujung Tila) ---- */
+#workers #map-gradient, #workers #map-scale-low, #workers #map-scale-high, #workers #dynamic-scale-note{ display:none !important; }
+.legenda-kelas{ position:relative; width:min(360px, 60%); padding-bottom:16px; margin-right:14px; }
+.lk-kotak{ display:flex; height:12px; }
+.lk-kotak span{ flex:1 1 0; border-right:1px solid #ffffff; }
+.lk-kotak span:last-child{ border-right:0; }
+.lk-angka{ position:relative; height:14px; font-size:11px; color:#5e7183; font-variant-numeric:tabular-nums; }
+.lk-angka span{ position:absolute; top:2px; transform:translateX(-50%); white-space:nowrap; }
+
+/* ---- C5. panel kanan: sub-tab teks bergaris bawah, angka tanpa kartu, peringkat di Ringkasan ---- */
+#workers .cockpit-side-tabs{ display:flex; flex-wrap:wrap; gap:0 14px; border-bottom:1px solid var(--line); background:#ffffff; padding:0 2px; }
+#workers .cockpit-side-tab{ border:0 !important; border-bottom:3px solid transparent !important; background:transparent !important; padding:7px 0 5px !important;
+  margin-bottom:-1px; color:var(--muted) !important; font:400 12px/1.3 var(--sans) !important; flex:none !important; }
+#workers .cockpit-side-tab.active{ color:var(--ink) !important; font-weight:700 !important; border-bottom-color:var(--ink) !important; }
+#workers .cockpit-sidebar .panel, #workers .cockpit-sidebar .kpi, #workers .cockpit-context{ border:0 !important; border-top:1px solid var(--line) !important;
+  background:#ffffff !important; }
+#workers .cockpit-sidebar .kpi strong{ font-family:var(--sans) !important; font-weight:700; color:var(--ink); }
+#workers .cockpit-sidebar .ranking-panel{ margin-top:4px; }
+/* di layar kecil panel bertumpuk, jadi tombol Sembunyikan tidak dipakai */
+@media (max-width:1100px), (max-height:699px){ .tombol-sembunyi{ display:none !important; } }
+
+/* ==== C6 (20 Okt 2026, sore): halaman Peta disamakan persis dengan halaman Peta dashboard penurunan tanah.
+   Ukuran dan warna diambil dari gaya yang terhitung di halaman itu (situs/penurunan-tanah/#peta, lebar 1.440). ==== */
+/* pita navigasi: garis bawah emas, tinggi 54 px termasuk garis, seperti dashboard penurunan tanah dan halaman Green jobs */
+.topbar-komitmen{ border-bottom-color:#cc9e42; min-height:51px; }
+.dash-menu-k summary .ikon-grid{ width:16px; height:16px; }
+
+/* tata letak: panel kiri 272 px, peta, panel kanan 310 px; tanpa jarak dan tanpa pegangan ubah lebar */
+@media (min-width:1101px) and (min-height:700px){
+  #workers .worker-cockpit{ grid-template-columns:272px minmax(0, 1fr) 0 310px !important; padding:0 !important; gap:0 !important; }
+  #workers .worker-cockpit.kiri-tutup{ grid-template-columns:minmax(0, 1fr) 0 310px !important; }
+  #workers .worker-cockpit.kanan-tutup{ grid-template-columns:272px minmax(0, 1fr) !important; }
+  #workers .worker-cockpit.kiri-tutup.kanan-tutup{ grid-template-columns:minmax(0, 1fr) !important; }
+}
+/* pegangan ubah lebar tetap ada di susunan kolom (lebar 0), supaya panel kanan tetap di kolom keempat */
+#workers .cockpit-resize-x{ visibility:hidden; width:0 !important; min-width:0; padding:0 !important; border:0 !important; overflow:hidden; }
+#workers .cockpit-resize-y{ display:none !important; }
+
+/* panel kiri */
+#workers .cockpit-filter-panel{ padding:6px 0 !important; border-top:0 !important; border-right:1px solid rgba(0,58,93,0.14) !important; }
+#workers .cockpit-filter-panel .filter-heading{ position:static !important; display:flex !important; justify-content:flex-end; gap:6px;
+  padding:0 10px 4px !important; border:0 !important; }
+#workers .cockpit-filter-panel .filter-heading > div:first-child{ display:none; }
+#workers .cockpit-filter-panel .filter-workspace{ margin:0 !important; }
+.kelompok-k{ border-bottom:1px solid rgba(0,58,93,0.14); }
+.kelompok-k > summary{ list-style:none; padding:10px 16px; cursor:pointer; color:#5e7183;
+  font:600 11.2px/17.36px var(--sans); letter-spacing:0.784px; text-transform:uppercase; }
+.kelompok-k > summary::-webkit-details-marker{ display:none; }
+.kelompok-k > summary::before{ content:"\25BE"; display:inline-block; width:12px; }
+.kelompok-k:not([open]) > summary::before{ content:"\25B8"; }
+.kelompok-k > .isi{ padding:0 16px 14px; display:grid; gap:10px; }
+.kelompok-k .filter-group-grid{ display:grid !important; grid-template-columns:1fr !important; gap:10px !important; }
+#workers .cockpit-filter-panel label, #workers .cockpit-filter-panel .facility-layer-control{ font-size:12.48px !important; color:#51677a !important; font-weight:600; }
+#workers .cockpit-filter-panel select, #workers .cockpit-filter-panel .facility-layer-button{ font:400 13.44px var(--sans) !important; border-radius:3px !important; }
+#workers .cockpit-filter-panel .filter-summary-line{ background:transparent !important; border:0 !important; margin:0 !important; padding:0 !important; display:grid !important; gap:8px; }
+#workers .cockpit-filter-panel .filter-summary-line .eyebrow{ display:none; }
+
+/* tombol pilihan bersebelahan: sama dengan .seg dashboard penurunan tanah */
+.pilih-tombol{ border:1px solid rgba(0,58,93,0.28); border-radius:3px; overflow:hidden; }
+.pilih-tombol button{ border:0; border-left:0 !important; background:#f3f6f8; color:#51677a; font:600 12.48px/1.2 var(--sans); padding:7px 8px; min-height:0; }
+.pilih-tombol button.aktif{ background:#dcebf5; color:#003a5d; font-weight:600; }
+.pilih-tombol button:hover{ background:#e8eef2; }
+.pilih-tombol button.aktif:hover{ background:#dcebf5; }
+
+/* tombol Sembunyikan dan buka lagi: sama dengan .lipat-panel dan .buka-panel */
+.tombol-sembunyi{ position:static; padding:3px 9px; background:#f3f6f8; border:1px solid rgba(0,58,93,0.28); border-radius:3px;
+  color:#51677a; font:600 11.2px/1.4 var(--sans); }
+.tombol-sembunyi:hover{ border-color:#003a5d; color:#003a5d; background:#f3f6f8; }
+.tombol-sembunyi.di-kanan{ position:absolute; top:10px; right:16px; }
+.tombol-sembunyi.buka-kiri, .tombol-sembunyi.buka-kanan{ position:absolute; top:50%; z-index:900; padding:8px 10px; background:#ffffff; }
+.tombol-sembunyi.buka-kiri{ left:0; border-left:0; border-radius:0 3px 3px 0; bottom:auto; }
+.tombol-sembunyi.buka-kanan{ right:0; border-right:0; border-radius:3px 0 0 3px; bottom:auto; }
+#workers .cockpit-filter-panel .reset-filters{ padding:3px 9px !important; font:600 11.2px/1.4 var(--sans) !important; color:#51677a !important;
+  background:#ffffff !important; border:1px solid rgba(0,58,93,0.28) !important; border-radius:3px !important; }
+
+/* peta: memenuhi kolom tengah, latar laut pucat seperti dashboard penurunan tanah */
+#workers .cockpit-map-panel{ position:relative; padding:0 !important; margin:0 !important; border:0 !important; display:flex; flex-direction:column; }
+#workers .cockpit-map-panel > .panel-heading, #workers .cockpit-map-panel > .map-footer, #workers .peta-sumber{ display:none !important; }
+#workers .cockpit-map-panel .map{ flex:1 1 auto; height:auto !important; min-height:0; margin:0 !important; border:0 !important; background:#f4f7f9 !important; }
+#workers .leaflet-container{ background:#f4f7f9; }
+.tombol-peta-kiri{ position:absolute !important; left:12px; top:12px; z-index:850; padding:7px 12px !important; background:#ffffff !important;
+  border:1px solid rgba(0,58,93,0.28) !important; border-radius:3px !important; color:#003a5d !important; font:600 12.48px/1.3 var(--sans) !important; }
+#workers .leaflet-control-zoom{ border:0 !important; display:flex; flex-direction:column; gap:4px; margin:12px 12px 0 0 !important; }
+#workers .leaflet-control-zoom a{ width:43px !important; height:34px !important; line-height:32px !important; border:1px solid rgba(0,58,93,0.28) !important;
+  border-radius:3px !important; color:#003a5d !important; font:400 16.8px var(--sans) !important; }
+
+/* kotak Arti warna */
+.kotak-warna-k{ position:absolute; right:12px; bottom:12px; z-index:850; width:262px; max-height:calc(100% - 24px); display:flex; flex-direction:column;
+  background:#ffffff; border:1px solid rgba(0,58,93,0.28); border-radius:3px; box-shadow:0 1px 3px rgba(0,58,93,0.14) !important;
+  font:400 12.48px/1.55 var(--sans); color:#003a5d; }
+.kotak-warna-k .kw-kepala{ display:flex; justify-content:space-between; align-items:center; width:100%; padding:8px 12px; border:0; background:#f3f6f8;
+  color:#51677a; font:600 12.8px var(--sans); cursor:pointer; }
+.kotak-warna-k .kw-panah::before{ content:"\25BE"; }
+.kotak-warna-k.kecil{ width:auto; }
+.kotak-warna-k.kecil .kw-panah::before{ content:"\25B4"; }
+.kotak-warna-k.kecil .kw-isi{ display:none; }
+.kotak-warna-k .kw-isi{ padding:10px 12px 12px; overflow-y:auto; min-height:0; }
+.kotak-warna-k .kw-judul{ font:700 14.08px/1.25 var(--sans); }
+.kotak-warna-k .kw-sub{ font-size:11.2px; color:#5e7183; margin-top:1px; }
+.kotak-warna-k .kw-baca{ margin:6px 0 8px; color:#51677a; line-height:1.4; }
+.kotak-warna-k .kw-pita{ display:flex; height:12px; border-radius:3px; overflow:hidden; border:1px solid rgba(0,58,93,0.14); }
+.kotak-warna-k .kw-pita i{ flex:1; }
+.kotak-warna-k .kw-ujung{ display:flex; justify-content:space-between; font-size:10.56px; color:#51677a; margin:3px 0 8px; }
+.kotak-warna-k .kw-daftar{ display:grid; gap:3px; font-size:12px; }
+.kotak-warna-k .baris{ display:flex; align-items:center; gap:8px; }
+.kotak-warna-k .kotak{ width:22px; height:14px; border-radius:3px; flex:none; border:1px solid rgba(0,58,93,0.14); }
+.kotak-warna-k .kotak.arsir{ background:#f3f5f7 repeating-linear-gradient(45deg, #b9c3cc 0 1.2px, transparent 1.2px 4.2px); }
+.kotak-warna-k .kw-sumber{ margin:8px 0 0; font-size:11px; color:#5e7183; line-height:1.4; }
+.kotak-warna-k .kw-sumber a{ color:#1f6a96; }
+
+/* panel kanan: "Rincian" seperti dashboard penurunan tanah */
+#workers .cockpit-sidebar{ padding:16px !important; padding-top:16px !important; border-left:1px solid rgba(0,58,93,0.14) !important; overflow-y:auto; }
+#workers .cockpit-side-tabs{ margin:22px 0 10px; gap:0 12px; }
+#workers .cockpit-context{ border:0 !important; padding:0 !important; margin:0 0 6px !important; }
+#workers .cockpit-context-heading .eyebrow{ font:600 12.8px/1.55 var(--sans) !important; color:#51677a !important; margin:0 0 3px !important; }
+#workers #cockpit-context-location{ font:600 17.6px/1.25 "Playfair Display", Georgia, serif !important; color:#003a5d; }
+#workers .cockpit-context-grid, #workers .cockpit-sidebar .kpi-grid{ display:grid !important; grid-template-columns:1fr !important; gap:0 !important; padding:0 !important; margin:10px 0 !important; }
+#workers .cockpit-context-grid > div, #workers .cockpit-sidebar .kpi{ display:grid !important; grid-template-columns:minmax(52%, 1fr) auto; gap:0 12px;
+  align-items:baseline; padding:3px 0 !important; min-height:0 !important; border:0 !important; background:transparent !important; }
+#workers .cockpit-context-grid span, #workers .cockpit-sidebar .kpi > span{ color:#51677a; font:400 13.44px/1.55 var(--sans) !important; text-transform:none !important; letter-spacing:0 !important; }
+#workers .cockpit-context-grid b{ color:#003a5d; font:400 13.44px/1.55 var(--sans); text-align:right; white-space:normal !important; overflow:visible !important; text-overflow:clip !important; }
+#workers .cockpit-sidebar .kpi strong{ font:600 13.44px/1.55 var(--sans) !important; color:#003a5d; text-align:right; margin:0 !important; }
+#workers .cockpit-sidebar .kpi small{ grid-column:1 / -1; font-size:11px !important; color:#5e7183; }
+#workers .cockpit-sidebar .kpi-grid{ border-top:1px solid rgba(0,58,93,0.14) !important; padding-top:8px !important; }
+#workers .cockpit-sidebar .panel{ padding:12px 0 0 !important; margin:12px 0 0 !important; }
+#workers .cockpit-sidebar .panel h2{ font:600 14.08px/1.4 var(--sans) !important; }
+#workers .cockpit-sidebar .panel .eyebrow{ font:600 12px var(--sans) !important; }
+
+/* ==== C7 (20 Okt 2026, sore): halaman Matriks transisi dirapikan mengikuti dashboard KOMITMEN lain dan OWID:
+   tanpa garis kiri berwarna dan latar toska, tanpa nomor bulat, kepala tabel abu-biru pucat seperti .tabel di dashboard
+   penurunan tanah, tombol aktif biru muda, huruf minimal 12 px (kecuali label sumbu matriks warna dan baris kendali di atas,
+   yang tata letaknya bergantung pada ukuran huruf Tila). ==== */
+#feasibility .feasibility-header, #feasibility .feasibility-definition, #feasibility .feasibility-control-explainer,
+#feasibility .policy-message, #feasibility .feasibility-note, #feasibility .feasibility-kpis article,
+#feasibility .feasibility-control-group{ border-left:0 !important; border-radius:0 !important; background:#ffffff !important; }
+#feasibility .feasibility-kpis article{ border:0 !important; border-top:1px solid rgba(0,58,93,0.14) !important; }
+#feasibility .feasibility-kpis article::before, #feasibility .feasibility-header::before{ display:none !important; }
+#feasibility .feasibility-header .eyebrow{ display:none; }
+#feasibility .feasibility-header h2{ font:600 22px/1.25 var(--serif) !important; }
+#feasibility .feasibility-note, #feasibility .feasibility-control-explainer, #feasibility .policy-message{ background:#f3f6f8 !important; }
+/* nomor langkah tetap ada (ia satu kolom di susunan kendali Tila), hanya tanpa lingkaran */
+#feasibility .control-step{ background:transparent !important; border-radius:0 !important; color:#5e7183 !important; font-weight:700; }
+#feasibility thead, #feasibility thead th, #feasibility th{ background:#f3f6f8 !important; color:#5e7183 !important; font-weight:700 !important; }
+#feasibility tr.active td{ background:#dcebf5 !important; }
+#feasibility .evidence-chip{ background:transparent !important; border:1px solid rgba(0,58,93,0.28) !important; color:#51677a !important; }
+#feasibility button{ border-radius:3px !important; }
+#feasibility button.active, #feasibility .segmented button.active{ background:#dcebf5 !important; color:#003a5d !important; }
+#feasibility .feasibility-kpis :is(span, small, p),
+#feasibility .feasibility-table :is(th, td, small, span, b), #feasibility .policy-message :is(p, span, b, small),
+#feasibility .feasibility-note, #feasibility .method-label, #feasibility .feasibility-definition :is(p, span, small){ font-size:12px !important; line-height:1.45 !important; }
+#feasibility .feasibility-kpis strong{ font:700 20px/1.2 var(--sans) !important; color:#003a5d; }
+#feasibility .feasibility-workspace > .panel{ overflow:auto !important; }
+
+/* ==== C8 (20 Okt 2026, malam): kelengkapan peta seperti dashboard penurunan tanah (ukuran dari gaya.css di sana) ==== */
+/* tombol Cara pakai peta di kiri atas, Kembali ke nasional di sebelahnya, kotak cari di bawahnya */
+.bantuan-peta-k{ position:absolute; left:12px; top:12px; z-index:850; padding:7px 12px; border:1px solid rgba(0,58,93,0.28); border-radius:3px;
+  background:#ffffff; color:#003a5d; font:600 12.48px/1.3 var(--sans); cursor:pointer; box-shadow:0 1px 3px rgba(0,58,93,0.14) !important; }
+.bantuan-peta-k::before{ content:"?"; display:inline-grid; place-items:center; width:16px; height:16px; margin-right:6px; border-radius:50%;
+  background:#003a5d; color:#ffffff; font-size:10.9px; }
+.bantuan-peta-k:hover{ border-color:#003a5d; }
+.tombol-peta-kiri{ left:148px !important; }
+.cari-peta-k{ position:absolute; left:12px; top:52px; z-index:850; width:240px; max-width:calc(100% - 70px); }
+.cari-peta-k input{ width:100%; padding:7px 11px; border:1px solid rgba(0,58,93,0.28); border-radius:3px; background:#ffffff; color:#003a5d;
+  font:400 13px var(--sans); box-shadow:0 1px 3px rgba(0,58,93,0.14) !important; }
+.cari-peta-k input::placeholder{ color:#5e7183; }
+.cari-hasil-k{ position:absolute; left:0; right:0; top:calc(100% + 4px); max-height:300px; overflow-y:auto; padding:4px; background:#ffffff;
+  border:1px solid rgba(0,58,93,0.28); border-radius:3px; box-shadow:0 1px 3px rgba(0,58,93,0.14) !important; }
+.cari-hasil-k button{ display:grid; width:100%; padding:7px 9px; border:0; border-radius:3px; background:none; color:#003a5d; text-align:left;
+  font:400 13.8px/1.3 var(--sans); cursor:pointer; }
+.cari-hasil-k button:hover, .cari-hasil-k button:focus-visible{ background:#dcebf5; }
+.cari-hasil-k button span{ font-size:11.8px; color:#51677a; }
+.cari-hasil-k p{ margin:6px 9px; font-size:12px; color:#51677a; }
+
+/* tooltip peta: seperti .tip dashboard penurunan tanah, ditambah angka 2022 dan 2024 */
+#workers .leaflet-tooltip{ padding:6px 9px; border:1px solid rgba(0,58,93,0.28) !important; border-radius:3px; background:#ffffff; color:#003a5d;
+  font:400 12.5px/1.35 var(--sans); box-shadow:0 1px 3px rgba(0,58,93,0.14) !important; min-width:210px; max-width:260px; white-space:normal; }
+#workers .leaflet-tooltip b{ font-weight:700; }
+#workers .leaflet-tooltip small{ color:#51677a; font-size:11.5px; }
+#workers .leaflet-tooltip::before{ display:none; }
+.tip-riwayat{ display:flex; align-items:center; gap:8px; margin-top:5px; padding-top:5px; border-top:1px solid rgba(0,58,93,0.14); color:#51677a; font-size:11.8px; }
+.tip-riwayat svg{ flex:none; }
+.tip-riwayat b{ color:#003a5d; }
+
+/* skala jarak */
+#workers .leaflet-control-scale{ margin:0 0 12px 12px !important; }
+#workers .leaflet-control-scale-line{ border:1.5px solid #51677a; border-top:0; background:rgba(255,255,255,0.8); color:#51677a; font:400 11px var(--sans); padding:0 5px; }
+
+/* kartu panduan dan bagian yang disorot */
+.panduan-k{ position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:2000; width:400px; max-width:calc(100vw - 24px); padding:14px 16px;
+  border:1px solid rgba(0,58,93,0.28); border-top:3px solid #003a5d; border-radius:3px; background:#ffffff; color:#51677a; font:400 13.8px/1.5 var(--sans);
+  box-shadow:0 1px 3px rgba(0,58,93,0.14) !important; }
+.panduan-k .panduan-no{ font-size:10.6px; font-weight:700; color:#5e7183; }
+.panduan-k .panduan-judul{ display:block; margin:2px 0 4px; color:#003a5d; font-size:16px; }
+.panduan-k p{ margin:0 0 10px; }
+.panduan-k .panduan-tombol{ display:flex; gap:8px; justify-content:flex-end; }
+.panduan-k .panduan-tombol button{ padding:7px 12px; border:1px solid rgba(0,58,93,0.28); border-radius:3px; background:#ffffff; color:#003a5d; font:600 12.8px var(--sans); cursor:pointer; }
+.panduan-k .panduan-tombol button[data-p="tutup"]:first-child{ margin-right:auto; color:#51677a; }
+.panduan-k .panduan-tombol button.utama{ background:#003a5d; border-color:#003a5d; color:#ffffff; }
+.disorot-panduan-k{ outline:3px solid #003a5d !important; outline-offset:-3px; }
+
+/* ==== C9 (20 Okt 2026, malam): lapisan dari dashboard lain (peta-lapisan.js) ==== */
+.kelompok-lain select{ width:100%; margin-top:4px; }
+.kecil-k{ margin:4px 0 0; font-size:12px; line-height:1.45; color:#5e7183; }
+.kotak-warna-k .kw-lingkaran{ margin-top:10px; padding-top:8px; border-top:1px solid rgba(0,58,93,0.14); }
+.kotak-warna-k .kw-lingkaran svg{ display:block; margin:4px 0 2px; }
+.kotak-warna-k .kw-tahun{ font-weight:400; color:#5e7183; }
+
+/* ==== C11 (20 Okt 2026, malam): tirai muat, dibuat siapkan_setara.py (TIRAI), dibuka peta-owid.js ==== */
+#tirai-muat{ position:fixed; left:0; right:0; top:28px; bottom:0; z-index:1050; display:grid;
+  grid-template-columns:272px 1fr 310px; background:#f6f8fa; transition:opacity .2s ease; }
+#tirai-muat.buka{ opacity:0; pointer-events:none; }
+#tirai-muat .tm-kiri, #tirai-muat .tm-kanan{ background:#ffffff;
+  background-image:repeating-linear-gradient(#ffffff 0 22px, #edf1f4 22px 34px, #ffffff 34px 48px);
+  background-size:calc(100% - 32px) 100%; background-position:16px 72px; background-repeat:no-repeat; }
+#tirai-muat .tm-kiri{ border-right:1px solid rgba(0,58,93,0.14); }
+#tirai-muat .tm-kanan{ border-left:1px solid rgba(0,58,93,0.14); }
+#tirai-muat .tm-tengah{ display:flex; align-items:center; justify-content:center; background:#e3e8ec; }
+#tirai-muat .tm-kotak{ width:280px; padding:14px 16px; background:#ffffff; border:1px solid rgba(0,58,93,0.14);
+  font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif; color:#002a42; }
+#tirai-muat .tm-judul{ font:400 17px/1.3 'Playfair Display',Georgia,serif; margin-bottom:4px; }
+#tirai-muat .tm-angka{ font-size:13px; color:#5e7183; }
+#tirai-muat .tm-batang{ height:4px; margin-top:10px; background:#edf1f4; }
+#tirai-muat .tm-batang i{ display:block; height:100%; width:0; background:#cc9e42; transition:width .15s linear; }
+#tirai-muat.galat .tm-batang{ display:none; }
+@media (max-width:900px){ #tirai-muat{ grid-template-columns:1fr; } #tirai-muat .tm-kiri, #tirai-muat .tm-kanan{ display:none; } }
+
+/* ==== C12 (20 Okt 2026, malam): rincian wilayah di tab Detail (peta-wilayah.js), disusun seperti panel Rincian
+   dashboard pembangkit ==== */
+.rw{ font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif; color:#002a42; font-size:13px; line-height:1.5; }
+.rw-kembali{ border:0; background:none; padding:0; margin:0 0 8px; color:#003a5d; font:700 12.5px/1.4 Lato,sans-serif; cursor:pointer; }
+.rw-kembali:hover{ text-decoration:underline; }
+.rw-jenis{ font-size:12px; color:#5e7183; }
+.rw-nama{ margin:0 0 2px; font:400 22px/1.2 'Playfair Display',Georgia,serif; color:#002a42; }
+.rw-meta{ font-size:12px; color:#5e7183; margin-bottom:8px; }
+.rw-kalimat{ margin:0 0 10px; font-size:14px; line-height:1.55; }
+.rw-aksi{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px; }
+.rw-tombol{ padding:4px 10px; border:1px solid rgba(0,58,93,0.28); border-radius:3px; background:#ffffff; color:#003a5d;
+  font:700 12px/1.4 Lato,sans-serif; cursor:pointer; }
+.rw-tombol:hover{ background:#f1f4f6; }
+.rw-judul{ margin:16px 0 6px; padding-top:10px; border-top:1px solid rgba(0,58,93,0.14); font:700 13.5px/1.3 Lato,sans-serif; color:#002a42; }
+.rw-tabel{ width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; }
+.rw-tabel th, .rw-tabel td{ padding:4px 0 4px 6px; border-bottom:1px solid #edf1f4; text-align:right; white-space:nowrap; }
+.rw-tabel thead th{ font-weight:700; color:#5e7183; font-size:11.5px; }
+.rw-tabel tbody th{ padding-left:0; text-align:left; font-weight:400; white-space:normal; }
+.rw-tabel .rw-selisih{ color:#5e7183; }
+.rw-catatan{ margin:6px 0 0; font-size:11.5px; color:#5e7183; line-height:1.45; }
+.rw-teks{ margin:0 0 6px; }
+.rw-batang{ display:flex; height:12px; background:#f1f4f6; }
+.rw-batang i{ display:block; height:100%; }
+.rw-kunci, .rw-daftar, .rw-fasilitas{ list-style:none; margin:6px 0 0; padding:0; }
+.rw-kunci li, .rw-daftar li{ display:flex; align-items:center; gap:6px; padding:2px 0; }
+.rw-kunci b, .rw-daftar b{ margin-left:auto; font-variant-numeric:tabular-nums; }
+.rw-kotak{ width:10px; height:10px; flex:none; border:1px solid rgba(0,58,93,0.18); }
+.rw-fasilitas li{ padding:3px 0; border-bottom:1px solid #edf1f4; }
+.rw-fasilitas li span{ display:block; font-size:11.5px; color:#5e7183; }
+.rw-fasilitas + .rw-tombol{ margin-top:8px; }
+.rw-lain{ margin-bottom:6px; }
+.rw-lain a{ font-weight:700; color:#003a5d; text-decoration:none; }
+.rw-lain a:hover{ text-decoration:underline; }
+.rw-tabel{ table-layout:fixed; font-size:12px; }
+.rw-tabel thead th:first-child, .rw-tabel tbody th{ width:34%; }
+.rw-tabel th, .rw-tabel td{ padding-left:4px; }
+.rw-tabel thead th:first-child, .rw-tabel tbody th{ width:30%; }
+.rw-tabel td, .rw-tabel thead th{ padding-left:7px; font-size:11.5px; }
+
+/* ---- penjelasan istilah (20 Okt 2026, istilah-setara.js): sama dengan dashboard penurunan tanah dan halaman Green jobs ---- */
+.tanya{ display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; margin:0 0 0 5px; padding:0;
+  border:1px solid rgba(0,58,93,.28); border-radius:50%; background:#f3f6f8; color:#51677a; font:700 10.5px/1 Lato, "Helvetica Neue", Arial, sans-serif;
+  cursor:pointer; vertical-align:2px; text-transform:none; letter-spacing:0; flex:none; }
+.tanya:hover{ background:#dcebf5; color:#003a5d; border-color:#003a5d; }
+.tanya.beda{ background:#fff4dc; color:#7a5a14; border-color:#cc9e42; }
+.istilah{ border:0; background:none; padding:0; margin:0; font:inherit; color:#1f6a96; cursor:pointer;
+  text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; text-align:inherit; }
+.istilah:hover{ text-decoration-thickness:2px; }
+#ketKotakSetara{ position:fixed; z-index:3000; width:300px; max-width:calc(100vw - 16px); padding:12px 14px; border-radius:3px;
+  background:#ffffff; color:#51677a; border:1px solid rgba(0,58,93,.28); font:13px/1.5 Lato, "Helvetica Neue", Arial, sans-serif; text-align:left; }
+#ketKotakSetara.beda{ border-top:3px solid #cc9e42; }
+#ketKotakSetara .ket-jenis{ font-size:11px; font-weight:700; color:#5e7183; margin-bottom:3px; }
+#ketKotakSetara.beda .ket-jenis{ color:#7a5a14; }
+#ketKotakSetara .ket-judul{ font-weight:700; color:#003a5d; font-size:14px; padding-right:18px; margin-bottom:6px; }
+#ketKotakSetara p{ margin:0 0 8px; }
+#ketKotakSetara .ket-lanjut{ display:inline-block; margin-top:2px; padding:5px 10px; border:1px solid #003a5d; border-radius:3px;
+  background:#dcebf5; color:#003a5d; font-weight:700; font-size:12px; text-decoration:none; }
+#ketKotakSetara .ket-tutup{ position:absolute; top:8px; right:10px; background:none; border:none; color:#5e7183; font-size:16px; cursor:pointer; line-height:1; }
+.label-istilah{ display:inline-flex; align-items:center; }
+
+/* ==== C13 (23 Okt 2026): tata peta mengikuti dashboard KOMITMEN.
+   Lato untuk kendali/isi, Playfair Display untuk judul, panel rata tepi.
+   Hanya penyajian: data dan geometri provinsi/kab/kota tetap. ==== */
+main:has(> #workers.active){ max-width:none; width:100%; }
+main:has(> #transition.active){ max-width:none; width:100%; margin:0; }
+#transition.active{ height:calc(100dvh - var(--tinggi-pita-green-jobs,83px)); min-height:420px; }
+#transition > iframe{ display:block; width:100%; height:100% !important; min-height:420px; }
+.topbar-komitmen{ border-bottom-color:#5ca2ce; }
+#workers{ font:400 13.44px/1.5 var(--sans); }
+#workers .worker-cockpit{ padding:0 !important; gap:0 !important; }
+#workers .cockpit-filter-panel{ scrollbar-gutter:auto; overflow-x:hidden; }
+#workers .kelompok-k > summary{ color:var(--ink); font-weight:700; }
+#workers .kelompok-k > .isi{ min-width:0; }
+#workers .cockpit-filter-panel select,
+#workers .cockpit-filter-panel .facility-layer-button{ width:100%; min-width:0; min-height:34px !important; }
+#workers .cockpit-filter-panel select:disabled{ color:var(--muted); opacity:.65; }
+#workers .pilih-tombol button{ min-height:32px; }
+#workers .filter-summary-actions :is(.map-back,.reliability-chip){ font:700 12px/1.4 var(--sans); padding:7px 9px; }
+
+/* Judul dan sumber selalu terbaca, terpisah dari kanvas yang bisa digeser. */
+#workers .cockpit-map-panel > .panel-heading{
+  display:block !important; flex:none; margin:0; padding:14px 18px 10px;
+  border-bottom:1px solid var(--line); background:#ffffff;
+}
+#workers #map-title{ font:600 20.8px/1.3 var(--serif) !important; }
+#workers #map-title .tahun{ font-weight:600; color:#5e7183; }
+#workers .peta-subjudul{ font:400 14.4px/1.45 var(--sans); margin:4px 0 0; }
+#workers .peta-kanvas-k{ position:relative; flex:1 1 auto; min-width:0; min-height:360px; isolation:isolate; }
+#workers .peta-kanvas-k #map{ position:absolute; inset:0; width:100%; height:100% !important; background:#ffffff !important; font-family:var(--sans); }
+#workers .cockpit-map-panel > .peta-sumber{
+  display:block !important; flex:none; margin:0; padding:12px 18px;
+  border-top:1px solid var(--line); background:#ffffff; color:#5e7183;
+  font:400 12.48px/1.55 var(--sans);
+}
+#workers .cockpit-map-panel > .map-footer{ display:flex !important; flex:none; margin:0; padding:0 18px; }
+#workers .map-footer > .legenda-kelas,
+#workers .map-footer > .suppressed-key{ display:none !important; }
+#workers .map-footer:has(> #symbol-legend[hidden]):has(> #facility-overlay-legend[hidden]):has(> #map-denominator-note[hidden]){ display:none !important; }
+#workers .map-footer :is(.symbol-legend, .facility-overlay-legend, .map-denominator-note){ font:400 12.48px/1.45 var(--sans); margin:0; padding:8px 0; }
+#workers .facility-overlay-legend{ flex-wrap:wrap; }
+#workers .facility-overlay-legend small{ font-size:12px; }
+#workers .symbol-legend-heading b{ font-size:12.48px; }
+#workers .leaflet-control-zoom a{ display:grid; place-items:center; }
+#workers .bantuan-peta-k, #workers .tombol-peta-kiri{ font-size:12.48px !important; }
+#workers .cari-peta-k{ width:240px; }
+
+/* Legenda ringkas: sumber lengkap ada di kaki peta. Kelas warna tidak diubah. */
+#workers .kotak-warna-k{ width:280px; max-width:calc(100% - 24px); max-height:calc(100% - 110px); }
+#workers .kotak-warna-k.kecil{ width:auto; }
+#workers .kotak-warna-k .kw-kepala{ background:#ffffff; color:var(--ink); font-weight:700; }
+#workers .kotak-warna-k .kw-judul{ font-size:13.44px; }
+#workers .kotak-warna-k .kw-sub{ font-size:12px; line-height:1.45; }
+#workers .kotak-warna-k .kw-baca{ display:none; }
+#workers .kotak-warna-k .kw-daftar{ gap:5px; font-size:12px; line-height:1.4; }
+#workers .kotak-warna-k .kw-isi > .kw-sumber{ display:none; }
+
+/* Menu fasilitas mengalir ke bawah di dalam panel, sehingga tidak terpotong
+   oleh overflow panel. Pilihan, jumlah fasilitas, dan event aplikasi tetap sama. */
+#workers .cockpit-filter-panel .facility-layer-control{ display:grid; grid-template-columns:minmax(0,1fr); gap:6px !important; }
+#workers .facility-layer-label-text{ order:0; }
+#workers .facility-layer-button{ order:1; white-space:normal; overflow-wrap:anywhere; padding:7px 10px !important; line-height:1.4 !important; }
+#workers .facility-layer-button::after{ content:none; }
+#workers .facility-layer-button[aria-expanded="true"]{ border-color:var(--navy); background:var(--pucat); }
+#workers .cockpit-filter-panel .facility-layer-menu{
+  order:2; position:static; inset:auto; width:100%; max-width:100%; min-width:0;
+  padding:8px; gap:5px; border:1px solid rgba(0,58,93,.28); border-radius:3px; background:#ffffff;
+}
+#workers .facility-layer-actions{ display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-bottom:8px; }
+#workers .facility-layer-actions button{ min-width:0; padding:7px 4px; font:700 11.2px/1.3 var(--sans); border-radius:3px; }
+#workers .facility-layer-actions button:hover{ background:var(--teal-soft); }
+#workers .facility-layer-menu > strong{ margin:6px 0 0; color:var(--muted); font:700 12px/1.5 var(--sans); }
+#workers .facility-layer-choice{ grid-template-columns:16px minmax(0,1fr); min-height:36px; gap:7px; padding:6px 4px; border-radius:3px; }
+#workers .facility-layer-choice:has(input:checked){ background:var(--teal-soft); }
+#workers .facility-layer-choice input{ width:16px; height:16px; accent-color:var(--navy); cursor:pointer; }
+#workers .cockpit-filter-panel .facility-layer-choice label{
+  display:grid !important; grid-template-columns:10px minmax(0,1fr) auto; align-items:center;
+  gap:6px !important; min-width:0; color:var(--ink) !important; font:400 12.48px/1.4 var(--sans) !important;
+  overflow-wrap:anywhere;
+}
+#workers .facility-layer-choice label small{ margin:0; color:var(--muted); font:400 11.2px/1.4 var(--sans); font-variant-numeric:tabular-nums; }
+#workers .facility-layer-chips{ order:3; display:flex; flex-wrap:wrap; overflow:visible; gap:5px; }
+#workers .facility-layer-chips:empty{ display:none; }
+#workers .facility-layer-chips button{ display:flex; align-items:center; gap:5px; max-width:100%; padding:5px 7px; background:var(--teal-soft); color:var(--ink); font:400 11.2px/1.4 var(--sans); white-space:normal; text-align:left; }
+#workers .facility-layer-chips b{ margin-left:auto; font-size:14px; }
+
+/* Panel rincian: tab biru muda, isi terbaca tanpa memadatkan angka ke 8 px. */
+#workers .cockpit-sidebar{ padding:14px 16px 20px !important; }
+#workers .cockpit-side-tabs{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; margin:24px 0 14px; padding:0; border:1px solid rgba(0,58,93,.28); border-radius:3px; overflow:hidden; background:var(--line); }
+#workers .cockpit-side-tab{ min-width:0; padding:8px 3px !important; margin:0; border:0 !important; background:var(--pucat) !important; font:400 12.48px/1.3 var(--sans) !important; }
+#workers .cockpit-side-tab.active{ border:0 !important; background:var(--teal-soft) !important; }
+#workers .cockpit-side-content{ overflow:visible; flex:0 0 auto; }
+#workers .cockpit-side-pane.active{ height:auto; overflow:visible; padding:0; }
+#workers #cockpit-context-location{ font-size:22px !important; }
+#workers .cockpit-context-grid{ margin:12px 0 !important; }
+#workers .cockpit-context-badge{ font-size:11.2px; padding:4px 7px; }
+#workers .cockpit-sidebar .kpi-grid{ grid-template-columns:1fr 1fr !important; gap:8px !important; border:0 !important; padding:0 !important; margin:14px 0 !important; }
+#workers .cockpit-sidebar .kpi{
+  display:flex !important; flex-direction:column; align-items:flex-start; gap:4px;
+  padding:10px !important; border:1px solid var(--line) !important; border-radius:3px !important;
+  background:var(--pucat) !important;
+}
+#workers .cockpit-sidebar .kpi > span{ font-size:12.48px !important; line-height:1.35 !important; }
+#workers .cockpit-sidebar .kpi strong{ font:700 20px/1.3 var(--sans) !important; text-align:left; white-space:normal; overflow-wrap:anywhere; }
+#workers .cockpit-sidebar .kpi small{ font-size:11.2px !important; line-height:1.4; }
+#workers .ranking-panel > .panel-heading{ display:block; }
+#workers .ranking-columns{ grid-template-columns:1fr; gap:12px; }
+#workers .cockpit-sidebar h3{ font:700 13.44px/1.4 var(--sans); margin:12px 0 7px; }
+#workers .ranking-item{ grid-template-columns:18px minmax(0,1fr) auto; gap:7px; padding:7px 0; }
+#workers .ranking-item :is(.rank,.region,.value){ font-size:12.48px; line-height:1.4; }
+#workers .ranking-item .region{ white-space:normal; overflow:visible; }
+#workers .ranking-item .value{ font-variant-numeric:tabular-nums; }
+#workers .cockpit-sidebar :is(.method-label,.coverage-note,.bar-label,.diagnostic-row,.cockpit-detail-meta,.cockpit-detail-note){ font-size:12.48px; line-height:1.5; }
+#workers .cockpit-sidebar .bar-list{ gap:12px; margin-top:12px; }
+#workers .cockpit-sidebar .export-actions{ display:flex; flex-wrap:wrap; justify-content:flex-start; gap:6px; }
+#workers .cockpit-sidebar .export-actions button{ padding:7px 9px; font-size:12.48px; }
+#workers .cockpit-profile-tabs button{ font-size:12px; }
+#workers .rw{ font-size:13.44px; }
+#workers .rw :is(.rw-jenis,.rw-meta,.rw-catatan,.rw-fasilitas li span){ font-size:12px; }
+#workers .rw-tabel :is(th,td){ font-size:12px; }
+#workers :is(button,select,input):focus-visible{ outline:2px solid #003a5d; outline-offset:2px; }
+
+/* C14: fasilitas memakai warna kuat di atas peta biru lembut. Legenda mengikuti
+   bentuk lingkaran pada kanvas: Green solid, belum teridentifikasi berongga. */
+#workers .facility-legend-dot{
+  display:inline-block; width:12px; height:12px; flex:none; border:2px solid #ffffff;
+  border-radius:50% !important; clip-path:none; opacity:1; filter:none; box-shadow:none;
+}
+#workers .facility-legend-dot.comparison{ background:#ffffff !important; border:2px solid var(--warna-fasilitas); }
+#workers .cockpit-filter-panel .facility-layer-choice label{ grid-template-columns:12px minmax(0,1fr) auto; }
+#workers .facility-style-note{ margin-top:5px; padding-top:8px; border-top:1px solid var(--line); color:var(--muted); font:400 12px/1.45 var(--sans); }
+#workers .facility-overlay-legend .facility-legend-type.is-active{ background:var(--pucat); border-color:var(--line); }
+#workers .map-comparison{ display:none !important; }
+
+/* C15 (23 Okt 2026): sudut 3 px mengikuti acuan dan tipografi konsisten pada seluruh panel peta.
+   Bingkai tiga kolom tetap rata tepi; tombol, kartu, catatan, dan popup membulat. */
+#workers{ --sudut-peta:3px; --sudut-popup:3px; }
+#workers *{ font-family:var(--sans) !important; }
+#workers :is(#map-title, #map-title .tahun, #cockpit-context-location, .rw-nama){ font-family:var(--serif) !important; }
+#workers :is(button, input, select, textarea, table, .facility-popup, .diagnostic-card, .profile-summary){ font-family:var(--sans) !important; }
+#workers :is(button, select, input[type="search"], .panel, .kpi, .reliability-chip, .cockpit-context-badge,
+  .coverage-note, .cockpit-detail-note, .diagnostic-card, .facility-layer-menu, .facility-layer-choice,
+  .rw-tombol, .cockpit-profile-tabs, .cockpit-profile-tabs button){ border-radius:var(--sudut-peta) !important; }
+#workers :is(.cockpit-filter-panel, .cockpit-map-panel, .cockpit-sidebar){ border-radius:0 !important; }
+#workers .cockpit-sidebar :is(.kpi, .panel, .coverage-note, .cockpit-detail-note){ border-radius:var(--sudut-peta) !important; }
+#workers :is(.pilih-tombol, .cockpit-side-tabs){ border-radius:var(--sudut-peta) !important; overflow:hidden; }
+#workers :is(.pilih-tombol button, .cockpit-side-tab){ border-radius:0 !important; }
+#workers .facility-layer-choice input{ border-radius:3px; }
+#workers .facility-layer-chips button{ border-radius:3px !important; }
+#workers .facility-layer-actions button{ font-size:12px; }
+#workers .filter-summary-actions{ gap:8px !important; }
+#workers .filter-summary-actions :is(.map-back, .reliability-chip){ display:flex; align-items:center; justify-content:center; min-height:36px; font:700 12.48px/1.4 var(--sans); }
+#workers .cockpit-sidebar :is(.method-label, .coverage-note, .bar-label, .profile-stat, .sector-row, .diagnostic-copy b,
+  .diagnostic-copy span, .diagnostic-row > strong span, .comparison-matrix, .facility-popup dl, .facility-popup-meta){ font-family:var(--sans) !important; font-size:13.44px; line-height:1.5; }
+#workers .cockpit-sidebar :is(.kpi small, .profile-stat span, .diagnostic-row > strong small, .cockpit-detail-grid span,
+  .cockpit-detail-grid b, .cockpit-detail-kicker, .rw-meta, .rw-catatan){ font-family:var(--sans) !important; font-size:12px !important; line-height:1.5; }
+#workers .cockpit-sidebar :is(.panel h2, .rw-judul, .diagnostic-heading h3){ font:700 14.4px/1.4 var(--sans) !important; }
+#workers .cockpit-sidebar .panel .eyebrow{ font-weight:700 !important; }
+#workers .bar-label{ align-items:baseline; flex-wrap:wrap; gap:4px 12px; }
+#workers .bar-label > span{ margin-left:auto; font-variant-numeric:tabular-nums; }
+#workers .cockpit-sidebar .bar-track{ height:10px; }
+#workers :is(.bar-track, .bar-fill, .rw-batang){ border-radius:3px; overflow:hidden; }
+#workers .rw-batang{ height:12px; }
+#workers .rw-kotak{ border-radius:3px; }
+#workers .bar-fill.green{ background:#00806a; }
+#workers .bar-fill.potential{ background:#35b896; }
+#workers .bar-fill.non_green{ background:#c3ced6; }
+#workers .coverage-note{ padding:10px 12px !important; }
+#workers .kotak-warna-k{ border-radius:var(--sudut-popup) !important; overflow:hidden; }
+#workers .kotak-warna-k .kw-kepala{ border-radius:0 !important; }
+#workers :is(.cari-hasil-k, .leaflet-popup-content-wrapper){ border-radius:var(--sudut-popup); }
+#workers .leaflet-control-zoom a{ border-radius:var(--sudut-peta) !important; }
+#workers .leaflet-tooltip{
+  opacity:1 !important; background:#ffffff !important; border:1px solid #c9d6df !important;
+  border-radius:var(--sudut-popup) !important; padding:12px 14px;
+  color:var(--ink); font:400 13.44px/1.5 var(--sans) !important;
+  min-width:225px; max-width:290px; box-shadow:0 4px 18px rgba(0,58,93,.14) !important;
+}
+#workers .leaflet-tooltip > b:first-child{ display:block; margin-bottom:4px; font:700 14.4px/1.35 var(--sans); }
+#workers .leaflet-tooltip small{ display:block; margin-top:5px; font:400 12px/1.45 var(--sans); }
+#workers .tip-riwayat{ margin-top:9px; padding-top:8px; gap:10px; font:400 12px/1.4 var(--sans); }
+#workers .tip-riwayat b{ display:block; margin-top:1px; font-weight:700; }
+#ketKotakSetara, .panduan-k{ border-radius:3px; }
+#ketKotakSetara .ket-lanjut, .panduan-k .panduan-tombol button{ border-radius:3px; }
+
+/* C16: tanpa garis aksen kiri pada catatan. Kotak legenda dan segitiga kontrol
+   tetap dipakai; semua batang pada profil pekerja memakai ujung membulat. */
+#workers :is(.coverage-note, .map-denominator-note, .method-note, .cockpit-detail-note,
+  .facility-method-chip, .facility-filter-summary, .offline-basemap-note){ border-left:0 !important; }
+#workers :is(.diagnostic-meter, .diagnostic-meter i, .sector-track, .sector-fill){ border-radius:3px; }
+#workers :is(.diagnostic-meter, .sector-track){ overflow:hidden; }
+#workers .diagnostic-row{ border-radius:3px; }
+
+/* Total pekerja sampel kecil tetap tampil dengan penanda eksplisit. */
+#workers .sampel-indikatif{
+  display:inline-flex; align-items:center; margin:4px 0 0 5px; padding:3px 6px;
+  border:1px solid #e5c477; border-radius:3px; background:#fff3d6; color:#735014;
+  font:700 10.5px/1.35 var(--sans); white-space:normal; vertical-align:middle;
+}
+#workers #kpi-workers-note .sampel-indikatif{ margin:0 0 5px; }
+#workers #kpi-workers-note > span{ display:block; }
+#workers .ranking-item .value{ display:flex; flex-direction:column; align-items:flex-end; }
+#workers .rw-tabel .sampel-indikatif{ display:block; max-width:100%; margin:4px 0 0; padding:2px 3px; font-size:10px; }
+#workers .tip-riwayat > span{ min-width:0; flex:1; }
+#workers .tip-riwayat .sampel-indikatif{ margin-left:0; font-size:10px; }
+
+@media (min-width:1101px){
+  #workers.active{ display:flex; flex-direction:column; height:calc(100dvh - var(--tinggi-pita-green-jobs,83px)) !important; overflow:hidden; }
+  #workers .worker-cockpit{ flex:1 1 auto; min-height:0; height:100%; grid-template-columns:272px minmax(0,1fr) 0 340px !important; grid-template-rows:minmax(0,1fr); }
+  #workers .worker-cockpit.kiri-tutup{ grid-template-columns:minmax(0,1fr) 0 340px !important; }
+  #workers .worker-cockpit.kanan-tutup{ grid-template-columns:272px minmax(0,1fr) !important; }
+  #workers .worker-cockpit.kiri-tutup.kanan-tutup{ grid-template-columns:minmax(0,1fr) !important; }
+  #workers .cockpit-filter-panel, #workers .cockpit-sidebar{ height:100%; min-height:0; overflow-y:auto; }
+  #workers .cockpit-map-panel{ min-height:0; }
+  #workers .peta-kanvas-k{ min-height:0; }
+}
+@media (max-width:1100px){
+  #workers.active{ height:auto !important; overflow:visible; }
+  #workers .worker-cockpit{ display:grid; grid-template-columns:260px minmax(0,1fr); align-items:start; }
+  #workers .cockpit-filter-panel{ grid-column:1; grid-row:1 / span 2; height:auto; }
+  #workers .cockpit-map-panel{ grid-column:2; margin:0 !important; min-height:540px; }
+  #workers .cockpit-sidebar{ grid-column:2; margin:0; min-height:0; border-top:1px solid var(--line) !important; }
+  #workers .cockpit-side-tabs{ margin-top:0; }
+  #workers .cockpit-map-panel > .panel-heading{ padding:12px 14px 10px; }
+  #workers .peta-kanvas-k{ flex:none; height:440px; }
+  #workers .kotak-warna-k{ width:240px; max-height:calc(100% - 110px); }
+}
+@media (max-width:720px){
+  #workers .worker-cockpit{ display:flex; flex-direction:column; }
+  #workers .cockpit-filter-panel, #workers .cockpit-map-panel, #workers .cockpit-sidebar{ width:100%; }
+  #workers .cockpit-filter-panel .filter-heading{ padding:8px 16px !important; }
+  #workers .cockpit-map-panel{ min-height:0; border-top:1px solid var(--line) !important; }
+  #workers #map-title{ font-size:20px !important; }
+  #workers .peta-subjudul{ font-size:13.44px; }
+  #workers .peta-kanvas-k{ height:500px; }
+  #workers .cari-peta-k{ width:220px; }
+  #workers .kotak-warna-k{ width:230px; max-height:300px; }
+  #workers .tombol-peta-kiri{ left:12px !important; top:92px; }
+}
+@media print{
+  #workers.active{ height:auto !important; overflow:visible; }
+  #workers .worker-cockpit{ display:block; }
+  #workers .peta-kanvas-k{ height:480px; }
+  #workers .cockpit-filter-panel, #workers .cockpit-sidebar{ display:none !important; }
+}
+
+/* Acuan final: dekarbonisasi-industri/rumah-tangga, 23 Okt 2026. */
+:root{--line:#d5dde3;--muted:#51677a;--pucat:#f3f6f8;}
+#workers .kelompok-k>summary{font-family:var(--sans)!important;font-size:11.84px!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.06em!important;color:#51677a;}
+#workers .cockpit-filter-panel :is(select,input,.facility-layer-button){background:#f3f6f8!important;border-color:#b9c6d0!important;}
+#workers .cockpit-filter-panel label{font:600 11.2px/1.4 var(--sans)!important;text-transform:uppercase!important;letter-spacing:.06em!important;}
+#workers .cockpit-filter-panel .facility-layer-choice label{font:400 12.48px/1.4 var(--sans)!important;text-transform:none!important;letter-spacing:0!important;}
+#workers .cockpit-filter-panel :is(select,input){text-transform:none!important;letter-spacing:0!important;font-size:13.6px!important;}
+#workers .facility-layer-label-text{font:600 11.2px/1.4 var(--sans)!important;text-transform:uppercase!important;letter-spacing:.06em!important;}
+#workers .cockpit-filter-panel .filter-heading h2{font:700 11.84px/1.5 var(--sans)!important;text-transform:uppercase!important;letter-spacing:.06em!important;}
+#workers .cockpit-sidebar :is(.coverage-note,.cockpit-detail-note,.diagnostic-card){background:#f3f6f8;}
+#workers .leaflet-tooltip{box-shadow:0 1px 4px rgba(0,58,93,.16)!important;border-color:#b9c6d0!important;}
+#workers :is(#cockpit-context-location,.rw-nama){font:700 15.68px/1.4 var(--sans)!important;}
+#workers .kelompok-k>summary,#workers .cockpit-filter-panel label,#workers .facility-layer-label-text{color:#003a5d!important;}
