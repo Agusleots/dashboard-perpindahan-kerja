@@ -61,7 +61,7 @@
       '<p class="pp-kaki">Sumber: Sakernas Agustus 2022, BPS; diolah penulis. Jabatan yang tidak tampil di gambar tetap bisa dicari di kolom Jabatan asal.</p>';
     $('pp-kanan').innerHTML = '<h3>Coba mulai dari sini</h3><div class="pp-contoh">' + ['8153', '5223', '9329', '6111', '8322', '4110'].filter(function(k){ return idx(k) >= 0; }).map(function(k){ return '<button type="button" class="pp-tombol" data-i="' + idx(k) + '">' + esc(pendek(D.jabatan[idx(k)][1])) + '</button>'; }).join('') + '</div>' +
       '<h3>Bedanya dengan Jaringan jabatan</h3><p><a href="setara/#jaringan">Jaringan jabatan</a> mencari jabatan yang kalimat tugasnya mirip. Laman ini mencari jabatan yang orangnya memang saling pindah.</p>' +
-      '<h3>Seberapa bisa dipercaya?</h3><p>Pada data yang disisihkan untuk uji, sepuluh tujuan teratas versi ini dipilih 1,62 kali lebih sering daripada perkiraan acak. Versi kemiripan teks 1,38 kali. Pada data yang sengaja diacak, angkanya 1,05 sampai 1,08.</p>' +
+      '<h3>Seberapa bisa dipercaya?</h3><p>Pada data yang disisihkan untuk uji, sepuluh tujuan teratas versi ini dipilih 1,61 kali lebih sering daripada perkiraan acak. Versi kemiripan teks 1,46 kali. Pada data yang sengaja diacak, angkanya 1,06 sampai 1,09.</p>' +
       '<p>Bedanya nyata tapi kecil, dan pada data 2025 keduanya setara. <a href="metode-perpindahan.html#uji">Lihat semua uji</a></p>';
     var s = $('pp-tengah').querySelector('svg');
     function sorot(i){
@@ -95,7 +95,7 @@
   function gambarSatu(){
     var j = D.jabatan[asal], T = lolos(), kuat = D.tujuan[asal].filter(function(t){ return t[4] > 0; }).length, tampil = semua ? T : T.slice(0, 10);
     var isi = '<h2>Dari ' + esc(j[1]) + '</h2><p class="pp-kecil">KBJI ' + j[0] + '. ' + (kuat ? kuat + ' tujuan didukung bukti kuat.' : '') + '</p>';
-    if(j[2] === 'tidak ada data perpindahan') isi += '<div class="pp-pesan">Tidak ada satu pun orang di sampel yang pindah dari atau ke jabatan ini' + (kuat ? ', jadi tujuan di bawah hanya mengikuti pola golongan jabatannya.' : '. Daftar kemiripan teks tugas di kolom keterangan bisa jadi petunjuk awal, tapi belum dicek dengan perpindahan nyata.') + '</div>';
+    if(j[2] === 'tidak ada data perpindahan') isi += '<div class="pp-pesan">Tidak ada orang di sampel yang jelas pindah dari atau ke jabatan ini' + (kuat ? ', jadi tujuan di bawah hanya mengikuti pola golongan jabatannya.' : '. Daftar kemiripan teks tugas di kolom keterangan bisa jadi petunjuk awal, tapi belum dicek dengan perpindahan nyata.') + '</div>';
     else if(!kuat) isi += '<div class="pp-pesan">Belum ada tujuan yang terbukti lebih sering dipilih daripada acak. Datanya terlalu sedikit untuk memberi saran.</div>';
     if(T.length){
       isi += '<ul class="pp-kunci" aria-label="Arti tanda">' + [2, 1, 0].filter(function(b){ return b >= +$('pp-bukti').value; }).map(function(b){ return '<li><i class="pp-titik b' + b + '"></i>' + BUKTI[b] + '</li>'; }).join('') + '<li>Garis: rentang 90%</li></ul>' +
@@ -144,7 +144,7 @@
   $('pp-cari').addEventListener('input', function(){ $('pp-cari-pesan').textContent = ''; cari(false); });
   $('pp-cari').addEventListener('keydown', function(e){ if(e.key === 'Enter') cari(true); });
   $('pp-cari').addEventListener('focus', function(){ this.select(); });
-  fetch('data/perpindahan.json?v=1').then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(d){
+  fetch('data/perpindahan.json?v=2').then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(d){
     D = d; $('pp-daftar').innerHTML = D.jabatan.map(function(j){ return '<option value="' + esc(j[0] + ' ' + j[1]) + '">'; }).join('');
     addEventListener('hashchange', dariAlamat); addEventListener('popstate', dariAlamat); dariAlamat();
   }).catch(function(e){ console.error(e); $('pp-tengah').innerHTML = '<div class="pp-pesan">Data gagal dimuat. Muat ulang halaman, dan pastikan dibuka lewat server, bukan langsung dari berkas.</div>'; });

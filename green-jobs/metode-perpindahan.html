@@ -7,7 +7,7 @@
   <script>try{var t=localStorage.getItem('tema-dashboard');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(_){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@400;700;900&display=swap">
-  <link rel="stylesheet" href="gaya-dashboard.css"><link rel="stylesheet" href="metodologi.css?v=20261026-metode-1"><link rel="stylesheet" href="perpindahan.css?v=1">
+  <link rel="stylesheet" href="gaya-dashboard.css"><link rel="stylesheet" href="metodologi.css?v=20261026-metode-1"><link rel="stylesheet" href="perpindahan.css?v=2">
 </head>
 <body class="metode-page"><div class="app">
   <aside class="pp-kredit" aria-label="Pengembang dashboard">Versi pengembangan oleh <b>Agus Leo</b>, dibangun di atas Dashboard SETARA karya Athillah. <a href="./#tentang:d-kredit">Pembagian kerja</a></aside>
@@ -20,14 +20,15 @@
     <div class="metode-entete">
       <h1>Bagaimana perpindahan kerja dihitung?</h1>
       <p>Dua jabatan dianggap dekat kalau orangnya lebih sering saling pindah daripada yang diharapkan secara kebetulan. Aktivitas kerja yang sama dipakai sebagai tambahan petunjuk.</p>
-      <p class="metode-versi">Agus Leo, Desember 2026.</p>
+      <p class="metode-versi">Agus Leo, versi 2, 22 Desember 2026.</p>
       <div class="metode-aksi"><a class="tombol-utama" href="perpindahan.html">Buka Perpindahan kerja</a><a class="tombol-kedua" href="metode-jaringan.html">Metode kemiripan teks</a></div>
     </div>
     <div class="metode-layout">
       <nav class="metode-toc" aria-label="Daftar isi"><strong>Isi laman</strong><a href="#data">1. Data</a><a href="#skor">2. Cara menghitung skor</a><a href="#bukti">3. Kekuatan bukti</a><a href="#uji">4. Hasil uji</a><a href="#batas">5. Batasan</a></nav>
       <article class="metode-contenu">
         <section id="data"><h2>1. Data</h2>
-          <ul><li><b>Perpindahan:</b> 22.692 responden Sakernas Agustus 2022 yang jabatannya berbeda dari pekerjaan sebelumnya. Mereka berhenti kerja antara Februari 2020 dan Agustus 2022.</li>
+          <ul><li><b>Perpindahan:</b> 16.073 responden Sakernas Agustus 2022. Kode jabatannya sekarang berbeda dari pekerjaan terakhir yang berhenti antara Februari 2020 dan Agustus 2022.</li>
+          <li><b>Yang tidak dihitung:</b> 6.619 orang lain juga punya kode jabatan berbeda, tapi sudah mulai pekerjaan sekarang sebelum pekerjaan lamanya berhenti. Mereka mungkin punya dua pekerjaan lalu salah satunya berhenti, jadi belum tentu pindah. Versi pertama laman ini masih menghitung mereka.</li>
           <li><b>Aktivitas:</b> 3.190 uraian tugas untuk 425 jabatan KBJI 2014. Tiap tugas diberi kode kegiatan dan objek.</li>
           <li><b>Pembanding luar:</b> Sakernas Agustus 2025, yang hanya punya 9 golongan besar.</li></ul>
         </section>
@@ -43,21 +44,23 @@
             <tr><td>Terlihat langsung</td><td>Batas bawah rentang 90% di atas 1, dan sedikitnya 5 orang di sampel pindah di antara dua jabatan itu</td><td>Bukti paling kuat di sini</td></tr>
             <tr><td>Pola golongan jabatan</td><td>Batas bawah di atas 1, tapi kurang dari 5 orang</td><td>Petunjuk. Buktinya datang dari jabatan lain yang segolongan</td></tr>
             <tr><td>Lemah</td><td>Belum bisa dibedakan dari acak</td><td>Jangan dijadikan saran</td></tr></tbody></table></div>
-          <p>Ada 246 tujuan yang terlihat langsung dan 2.913 yang didukung pola golongan. Waktu tujuan orang sengaja diacak, aturan yang sama hanya meloloskan 3 sampai 4 pasangan.</p>
+          <p>Ada 177 tujuan yang terlihat langsung dan 2.401 yang didukung pola golongan. Waktu tujuan orang sengaja diacak, aturan yang sama masih meloloskan rata-rata 41 pasangan. Pada data asli dengan ukuran yang sama ada sekitar 1.835, jadi salah capnya kira-kira 2%.</p>
         </section>
         <section id="uji"><h2>4. Hasil uji</h2>
           <p>Tiap metode menebak tujuan orang yang datanya disisihkan. Skornya peluang tujuan yang benar-benar dipilih dinilai lebih dekat daripada tujuan orang lain yang profilnya sama. Skor 0,5 berarti sama dengan menebak acak.</p>
           <div id="pp-uji" class="pp-uji"></div>
           <p class="pp-kaki">Garis: rentang 95%. Sumber: Sakernas Agustus 2022, BPS; diolah penulis.</p>
-          <ul><li>Gabungan 1+2 unggul 0,029 atas kemiripan teks (rentang 95%: 0,021 sampai 0,037). Bedanya konsisten tapi kecil.</li>
+          <ul><li>Gabungan 1+2 unggul 0,025 atas kemiripan teks (rentang 95%: 0,017 sampai 0,034). Bedanya konsisten tapi kecil.</li>
           <li>Metode 2 dan metode 3 yang berdiri sendiri skornya di bawah kemiripan teks.</li>
           <li>Metode 1 ditambah kemiripan teks sedikit lebih baik daripada Gabungan 1+2, jadi kemiripan teks masih berguna. Gabungan 1+2 dipakai karena tiap angkanya bisa ditelusuri.</li>
-          <li>Pada data 2025, Gabungan 1+2 (0,526) setara dengan kemiripan teks (0,527). Keunggulannya belum terbukti di tahun lain.</li>
-          <li>Sepuluh tujuan teratas dipilih 1,62 kali lebih sering daripada perkiraan acak, kemiripan teks 1,38 kali, data acak 1,05 sampai 1,08. Sepuluh tujuan itu memuat 13% perpindahan nyata.</li></ul>
+          <li>Pada data 2025, Gabungan 1+2 dan kemiripan teks sama-sama 0,527. Keunggulannya belum terbukti di tahun lain. Metode 1 ditambah kemiripan teks lebih tinggi di sana, 0,539.</li>
+          <li>Sepuluh tujuan teratas dipilih 1,61 kali lebih sering daripada perkiraan acak, kemiripan teks 1,46 kali, data acak 1,06 sampai 1,09. Sepuluh tujuan itu memuat 16% perpindahan nyata.</li></ul>
         </section>
         <section id="batas"><h2>5. Batasan</h2>
           <ul><li>Yang terlihat adalah perpindahan yang terjadi, bukan yang terbaik untuk pekerja. Sebagian orang pindah karena terpaksa.</li>
           <li>Periodenya mencakup pandemi.</li>
+          <li>Orang yang memang pindah tapi masa kerjanya sempat tumpang tindih ikut tidak dihitung.</li>
+          <li>Sebagian perpindahan mungkin cuma beda pengodean, misalnya pekerja pertanian dan buruh pertanian. Di versi pertama perkiraannya 2%, dan bisa sampai 9% dengan ukuran longgar. Label "pola golongan jabatan" paling peka terhadap ini.</li>
           <li>Skor bukan peluang diterima kerja dan bukan bukti bahwa pindah menaikkan upah.</li>
           <li>Rentang 90% belum memasukkan ketidakpastian pola golongan.</li>
           <li>1.378 dari 3.190 kode tugas diputuskan dengan bantuan AI (Claude) dan belum dicek orang. Kecocokan seluruh kode tugas dengan label pembanding diperkirakan 74%.</li>
@@ -75,7 +78,7 @@
   function t(){b.textContent=a.getAttribute('data-theme')==='dark'?'Tema terang':'Tema gelap';}
   b.onclick=function(){var x=a.getAttribute('data-theme')==='dark'?'light':'dark';a.setAttribute('data-theme',x);try{localStorage.setItem('tema-dashboard',x);}catch(_){}t();};t();
   var f=function(v){return v.toLocaleString('id-ID',{minimumFractionDigits:3,maximumFractionDigits:3});},p=function(v){return (v-.5)/.1*100;};
-  fetch('data/perpindahan.json?v=1').then(function(r){return r.json();}).then(function(d){
+  fetch('data/perpindahan.json?v=2').then(function(r){return r.json();}).then(function(d){
     document.getElementById('pp-uji').innerHTML='<div class="pp-sumbu" aria-hidden="true"><div></div><div class="pp-rel"><span style="left:0;transform:none">0,50 = acak</span><span style="left:50%">0,55</span><span style="left:100%;transform:translateX(-100%)">0,60</span></div><div></div></div>'+
       d.uji.map(function(u){return '<div class="pp-baris'+(u[4]?' utama':'')+'" title="Rentang 95%: '+f(u[2])+' sampai '+f(u[3])+'"><div><b>'+u[0]+'</b></div><div class="pp-rel"><i class="pp-rentang" style="left:'+p(u[2])+'%;width:'+(p(u[3])-p(u[2]))+'%"></i><i class="pp-titik'+(u[4]?'':' b1')+'" style="left:'+p(u[1])+'%"></i></div><div class="pp-nilai">'+f(u[1])+'</div></div>';}).join('');
   });
