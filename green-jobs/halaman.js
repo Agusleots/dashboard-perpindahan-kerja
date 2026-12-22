@@ -37,10 +37,7 @@
 
   /* ---------------------------------------------------------------- dashboard lain (menu di pita, seperti dashboard penurunan tanah) */
   var DASHBOARD = [
-    {nama:'Green jobs', ikon:'pelatihan', ket:'Pekerja di green jobs, Jawa Barat dan seluruh Indonesia', ini:true},
-    {nama:'Pembangkit listrik', ikon:'listrik', ket:'Pembangkit dan transmisi listrik Indonesia', tautan:'https://komitmen-5xmz86.ilhamp2709.workers.dev/pembangkit/'},
-    {nama:'Penurunan tanah Jawa', ikon:'turun', ket:'Penurunan tanah per desa dan kab/kota', tautan:'https://komitmen-5xmz86.ilhamp2709.workers.dev/penurunan-tanah/'},
-    {nama:'Analisis deskriptif wilayah dan RPJMD', ikon:'sawit', ket:'Stranded assets: RPJMD dan data lapangan batu bara dan sawit per provinsi dan kab/kota', tautan:'https://komitmen-5xmz86.ilhamp2709.workers.dev/batubara-sawit/'}
+    {nama:'Green jobs', ikon:'pelatihan', ket:'Pekerja di green jobs, Jawa Barat dan seluruh Indonesia', ini:true}
   ];
   el('dashMenuIsi').innerHTML = DASHBOARD.map(function(d){
     var isi = ikonTopik(d.ikon, 'menu') + '<b>' + esc(d.nama) + '</b><span>' + esc(d.ket) + '</span>';

@@ -9,13 +9,10 @@
   var LOGO = '<span class="pelat-logo" aria-label="Universitas Islam Internasional Indonesia dan KOMITMEN">' +
     '<img src="../../gambar/logo-uiii.png" alt="Universitas Islam Internasional Indonesia">' +
     '<img src="../../gambar/logo-komitmen.png" alt="KOMITMEN"></span>';
-  var MENU = '<details class="dash-menu-k"><summary><svg class="ikon-grid" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z" fill="currentColor"/></svg><span>Dashboard lain</span>' +
+  var MENU = '<details class="dash-menu-k" style="display:none"><summary><svg class="ikon-grid" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z" fill="currentColor"/></svg><span>Dashboard lain</span>' +
     '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>' +
     '<div class="dash-menu-k-isi">' +
     '<div class="ini"><b>Green jobs</b><span>Jawa Barat dan seluruh Indonesia, 2022 (sedang dibuka)</span></div>' +
-    '<a href="https://komitmen-5xmz86.ilhamp2709.workers.dev/pembangkit/"><b>Pembangkit listrik</b><span>Pembangkit dan transmisi listrik Indonesia</span></a>' +
-    '<a href="https://komitmen-5xmz86.ilhamp2709.workers.dev/penurunan-tanah/"><b>Penurunan tanah Jawa</b><span>Penurunan tanah per desa dan kab/kota</span></a>' +
-    '<a href="https://komitmen-5xmz86.ilhamp2709.workers.dev/batubara-sawit/"><b>Analisis deskriptif wilayah dan RPJMD</b><span>Stranded assets: RPJMD dan data lapangan batu bara dan sawit per provinsi dan kab/kota</span></a>' +
     '</div></details>';
 
   /* Dokumentasi integrasi terbaru; rincian inventori lama tetap tersedia. */
