@@ -114,6 +114,12 @@
 .pp-uraian dt{font-weight:700;font-size:14px;padding-right:14px;}
 .pp-uraian dd ol,.pp-uraian dd ul{margin:4px 0 0;padding-left:20px;}
 .pp-uraian dd li{margin:0 0 4px;}
+.pp-artikel{margin:0 0 14px;}
+.pp-artikel:last-child{margin-bottom:0;}
+.pp-artikel>a{font-weight:700;}
+.pp-artikel small{display:block;color:var(--ink-2);font-size:13px;margin:1px 0 5px;}
+.metode-contenu .pp-artikel p{margin:0 0 3px;}
+.pp-arti dd small{display:block;font-size:12.2px;margin-top:2px;}
 @media(max-width:600px){.pp-uraian{grid-template-columns:minmax(0,1fr);}.pp-uraian dt{padding-bottom:0;}.pp-uraian dd{border-top:0;padding-top:2px;}}
 @media(max-width:1120px){.pp-tata{grid-template-columns:230px minmax(0,1fr);}.pp-kanan{grid-column:1/-1;}}
 @media(max-width:760px){

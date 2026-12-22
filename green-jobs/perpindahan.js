@@ -128,13 +128,13 @@
   /* ------------------------------------------------ bandingkan metode. Data: data/metode.json, dimuat saat tab dibuka
      M.atas[asal][metode] = indeks sepuluh tujuan teratas; tiga metode pertama memakai perpindahan, empat sisanya hanya isi tugas */
   var METODE = [
-    ['Gabungan', 'Perpindahan nyata, dibantu kesamaan aktivitas. Ini yang dipakai di Hasil utama.', 'gabungan'],
-    ['Perpindahan', 'Orangnya lebih sering saling pindah daripada perkiraan acak.', 'perpindahan'],
-    ['Perpindahan + teks', 'Perpindahan nyata, dibantu kemiripan teks tugas.', 'perpindahan-teks'],
-    ['Kemiripan teks', 'Kalimat uraian tugasnya mirip menurut model bahasa. Ini yang dipakai di laman Jaringan jabatan.', 'teks'],
-    ['Aktivitas sama', 'Kegiatan dan objek kerjanya sama. Aktivitas yang jarang diberi bobot lebih besar.', 'aktivitas'],
-    ['Jenis kegiatan', 'Porsi 28 jenis kegiatannya mirip.', 'kegiatan'],
-    ['Tipe tugas', 'Porsi lima tipe tugasnya mirip: rutin manual, rutin kognitif, nonrutin manual, nonrutin analitis, dan nonrutin interaktif.', 'tipe']], ARUS = 3;
+    ['Gabungan', 'Perpindahan nyata, dibantu kesamaan aktivitas. Ini yang dipakai di Hasil utama.', 'gabungan', 'Neffke dan Henning (2013), Mealy dkk. (2018)'],
+    ['Perpindahan', 'Orangnya lebih sering saling pindah daripada perkiraan acak.', 'perpindahan', 'Neffke dan Henning (2013)'],
+    ['Perpindahan + teks', 'Perpindahan nyata, dibantu kemiripan teks tugas.', 'perpindahan-teks', 'Neffke dan Henning (2013), Reimers dan Gurevych (2019)'],
+    ['Kemiripan teks', 'Kalimat uraian tugasnya mirip menurut model bahasa. Ini yang dipakai di laman Jaringan jabatan.', 'teks', 'Reimers dan Gurevych (2019)'],
+    ['Aktivitas sama', 'Kegiatan dan objek kerjanya sama. Aktivitas yang jarang diberi bobot lebih besar.', 'aktivitas', 'Mealy dkk. (2018)'],
+    ['Jenis kegiatan', 'Porsi 28 jenis kegiatannya mirip.', 'kegiatan', 'Gathmann dan Schönberg (2010)'],
+    ['Tipe tugas', 'Porsi lima tipe tugasnya mirip: rutin manual, rutin kognitif, nonrutin manual, nonrutin analitis, dan nonrutin interaktif.', 'tipe', 'Autor, Levy, dan Murnane (2003)']], ARUS = 3;
   function gambarBanding(){
     if(!M){
       $('pp-tengah').innerHTML = '<p>Memuat data…</p>'; $('pp-kanan').innerHTML = '';
@@ -174,7 +174,7 @@
       '<div class="pp-aksi">' + (urut >= 0 ? '<button type="button" class="pp-tombol" id="pp-semua-metode">Kembali ke semua metode</button>' : sisa || semua ? '<button type="button" class="pp-tombol" id="pp-lagi">' + (semua ? 'Ringkas lagi' : 'Tampilkan ' + sisa + ' jabatan lainnya') + '</button>' : '') + '</div>' +
       '<ul class="pp-kunci" aria-label="Bukti dari perpindahan nyata">' + [2, 1, 0].map(function(b){ return '<li><i class="pp-titik b' + b + '"></i>' + BUKTI[b] + '</li>'; }).join('') + '</ul>' +
       '<p class="pp-kaki">Tanda di depan nama menunjukkan kekuatan bukti dari perpindahan nyata menurut metode Gabungan. Masuk sepuluh teratas belum tentu terbukti. Tiga metode pertama memakai data perpindahan yang sama, jadi wajar kalau hasilnya mirip. Sumber: Sakernas Agustus 2022, BPS, dan KBJI 2014; diolah penulis.</p>';
-    $('pp-kanan').innerHTML = '<h3>Arti tiap metode</h3><dl class="pp-arti">' + METODE.map(function(m, i){ return '<dt><a href="metode-perpindahan.html#' + m[2] + '">' + m[0] + '</a><span>' + angka(M.skor[i][0], 3) + '</span></dt><dd>' + m[1] + '</dd>'; }).join('') + '</dl><p>Klik nama metode untuk membaca ide, cara hitung, dan landasannya. Angka di kanan adalah skor uji. 0,5 berarti sama dengan menebak acak. <a href="metode-perpindahan.html#uji">Lihat semua uji</a></p>';
+    $('pp-kanan').innerHTML = '<h3>Arti tiap metode</h3><dl class="pp-arti">' + METODE.map(function(m, i){ return '<dt><a href="metode-perpindahan.html#' + m[2] + '">' + m[0] + '</a><span>' + angka(M.skor[i][0], 3) + '</span></dt><dd>' + m[1] + '<small>Dasar: ' + m[3] + '</small></dd>'; }).join('') + '</dl><p>Klik nama metode untuk membaca ide, cara hitung, dan artikel ilmiahnya. Angka di kanan adalah skor uji. 0,5 berarti sama dengan menebak acak. <a href="metode-perpindahan.html#uji">Lihat semua uji</a></p>';
     $('pp-tengah').querySelectorAll('[data-m]').forEach(function(b){ b.onclick = function(){ var m = +b.dataset.m; urut = urut === m ? -1 : m; gambarBanding(); $('pp-tengah').querySelector('[data-m="' + m + '"]').focus(); }; });
     if($('pp-lagi')) $('pp-lagi').onclick = function(){ semua = !semua; gambarBanding(); };
     if($('pp-semua-metode')) $('pp-semua-metode').onclick = function(){ urut = -1; gambarBanding(); };
